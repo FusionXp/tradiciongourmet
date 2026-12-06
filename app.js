@@ -115,6 +115,9 @@ function actualizarTodo() {
   document.getElementById("resumenCantidad").textContent = texto;
   document.getElementById("resumenTotal").textContent = "$" + totalPrecio();
   document.getElementById("totalCarrito").textContent = "$" + totalPrecio();
+  if (typeof actualizarLateral === "function") {
+    actualizarLateral();
+  }
 
   if (!document.getElementById("pantallaCarrito").classList.contains("oculto")) {
     mostrarCarrito();

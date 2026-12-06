@@ -27,7 +27,6 @@
     <img src="img/icono-192.png" alt="">
     <span>Tradición Gourmet</span>
   </div>
-  <button id="btnTema" class="btn-tema" type="button" aria-pressed="false" aria-label="Activar o quitar el tema navideño">🎄</button>
 </header>
 
 <div id="intro" class="intro">
@@ -39,6 +38,30 @@
 </div>
 
 <main id="pantallaCatalogo">
+  <div class="deco deco-izq solo-navidad" aria-hidden="true"><svg viewBox="0 0 160 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <rect x="68" y="176" width="24" height="34" rx="3" fill="#7a4a24"/>
+  <polygon points="80,60 18,128 142,128" fill="#2E7D32"/>
+  <polygon points="80,36 26,100 134,100" fill="#388E3C"/>
+  <polygon points="80,96 8,182 152,182" fill="#1B5E20"/>
+  <polygon points="80,10 86,28 106,28 90,40 96,58 80,47 64,58 70,40 54,28 74,28" fill="#FFCA28"/>
+  <circle cx="50" cy="150" r="7" fill="#D32F2F"/><circle cx="100" cy="162" r="7" fill="#FFCA28"/>
+  <circle cx="72" cy="124" r="6" fill="#4aa8ff"/><circle cx="104" cy="118" r="6" fill="#D32F2F"/>
+  <circle cx="62" cy="86" r="5" fill="#FFCA28"/><circle cx="96" cy="84" r="5" fill="#D32F2F"/>
+  <circle cx="122" cy="170" r="6" fill="#4aa8ff"/><circle cx="34" cy="172" r="6" fill="#FFCA28"/>
+</svg></div>
+  <div class="deco deco-der solo-navidad" aria-hidden="true"><svg viewBox="0 0 140 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <circle cx="70" cy="150" r="42" fill="#fff" stroke="#9fb6cf" stroke-width="3"/>
+  <circle cx="70" cy="92" r="31" fill="#fff" stroke="#9fb6cf" stroke-width="3"/>
+  <circle cx="70" cy="48" r="23" fill="#fff" stroke="#9fb6cf" stroke-width="3"/>
+  <rect x="44" y="18" width="52" height="8" rx="3" fill="#2b2b2b"/><rect x="53" y="-2" width="34" height="22" rx="3" fill="#2b2b2b"/>
+  <rect x="53" y="12" width="34" height="5" fill="#D32F2F"/>
+  <circle cx="62" cy="44" r="3" fill="#2b2b2b"/><circle cx="78" cy="44" r="3" fill="#2b2b2b"/>
+  <polygon points="70,50 94,55 70,59" fill="#FB8C00"/>
+  <rect x="46" y="68" width="48" height="10" rx="5" fill="#D32F2F"/><rect x="82" y="74" width="12" height="26" rx="4" fill="#D32F2F"/>
+  <circle cx="70" cy="108" r="3.5" fill="#2b2b2b"/><circle cx="70" cy="124" r="3.5" fill="#2b2b2b"/><circle cx="70" cy="140" r="3.5" fill="#2b2b2b"/>
+  <line x1="36" y1="92" x2="6" y2="72" stroke="#7a4a24" stroke-width="4" stroke-linecap="round"/>
+  <line x1="104" y1="92" x2="134" y2="72" stroke="#7a4a24" stroke-width="4" stroke-linecap="round"/>
+</svg></div>
   <section class="hero">
     <img src="img/cake_especial.jpg" alt="Cake de banana con frutos secos">
     <span class="adorno a1" aria-hidden="true"></span>
@@ -82,6 +105,30 @@
 </main>
 
 <main id="pantallaCarrito" class="oculto">
+  <div class="carrito-grid">
+
+    <aside class="lateral izq">
+      <div class="tarjeta-lateral">
+        <h3>Así de fácil</h3>
+        <ol class="pasos">
+          <li><b>Elige</b> tus cakes de banana</li>
+          <li><b>Completa</b> tus datos y marca dónde entregamos</li>
+          <li><b>Confirma</b> por WhatsApp y nosotros lo preparamos</li>
+        </ol>
+      </div>
+      <div class="ilustracion solo-navidad"><svg viewBox="0 0 160 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <rect x="68" y="176" width="24" height="34" rx="3" fill="#7a4a24"/>
+  <polygon points="80,60 18,128 142,128" fill="#2E7D32"/>
+  <polygon points="80,36 26,100 134,100" fill="#388E3C"/>
+  <polygon points="80,96 8,182 152,182" fill="#1B5E20"/>
+  <polygon points="80,10 86,28 106,28 90,40 96,58 80,47 64,58 70,40 54,28 74,28" fill="#FFCA28"/>
+  <circle cx="50" cy="150" r="7" fill="#D32F2F"/><circle cx="100" cy="162" r="7" fill="#FFCA28"/>
+  <circle cx="72" cy="124" r="6" fill="#4aa8ff"/><circle cx="104" cy="118" r="6" fill="#D32F2F"/>
+  <circle cx="62" cy="86" r="5" fill="#FFCA28"/><circle cx="96" cy="84" r="5" fill="#D32F2F"/>
+  <circle cx="122" cy="170" r="6" fill="#4aa8ff"/><circle cx="34" cy="172" r="6" fill="#FFCA28"/>
+</svg></div>
+    </aside>
+
   <section class="contenido">
     <button id="btnVolver" class="btn-texto">← Seguir comprando</button>
     <h2 class="titulo-grande">Tu carrito 🛒</h2>
@@ -90,6 +137,7 @@
     <div id="listaCarrito"></div>
     <p id="carritoVacio" class="vacio oculto">Tu carrito está vacío 😢<br>Vuelve y agrega algún cake</p>
 
+    <div class="panel">
     <h3>📋 Tus datos</h3>
     <label for="nombre">Nombre</label>
     <input id="nombre" type="text" autocomplete="name" placeholder="Tu nombre">
@@ -98,6 +146,8 @@
     <label class="check"><input id="guardarDatos" type="checkbox" checked> 💾 Guardar mis datos para la próxima compra</label>
     <button id="btnBorrarDatos" class="btn-texto chico oculto">✅ Cargamos tus datos guardados · Borrarlos</button>
 
+    </div>
+    <div class="panel">
     <h3>📍 ¿Dónde entregamos?</h3>
     <div id="zonaGuardadas" class="oculto">
       <p class="sub">Tus ubicaciones guardadas (toca para usar):</p>
@@ -109,17 +159,59 @@
     <p id="textoUbicacion" class="sub">Así el negocio verá en Google Maps dónde entregar tu pedido</p>
     <button id="btnGuardarUbicacion" class="btn-borde oculto">💾 Guardar esta ubicación</button>
 
+    </div>
+    <div class="panel">
     <h3>📅 Fecha de entrega</h3>
     <input id="fecha" type="date" aria-label="Fecha de entrega">
 
+    </div>
+    <div class="panel">
     <h3>💳 ¿Cómo vas a pagar?</h3>
     <label class="opcion"><input type="radio" name="pago" value="Efectivo"> 💵 Efectivo (pagas al recibir)</label>
     <label class="opcion"><input type="radio" name="pago" value="Transferencia bancaria (envíame los datos, por favor)"> 🏦 Transferencia bancaria</label>
     <p id="avisoTransferencia" class="aviso oculto">Te enviaremos los datos para transferir por WhatsApp al confirmar tu pedido 😊</p>
 
-    <label for="notas">Notas extra (opcional)</label>
+    </div>
+    <div class="panel">
+    <h3>📝 ¿Algo más?</h3>
+    <label class="solo-lector" for="notas">Notas extra (opcional)</label>
     <textarea id="notas" rows="2" placeholder="Ej: casa amarilla, segundo piso"></textarea>
+    </div>
   </section>
+
+    <aside class="lateral der">
+      <div class="tarjeta-lateral">
+        <h3>Tu pedido</h3>
+        <ul id="lateralLista" class="lateral-lista"></ul>
+        <div class="lateral-total"><span>Total</span><b id="lateralTotal">$0</b></div>
+      </div>
+      <div class="tarjeta-lateral">
+        <h3>Formas de pago</h3>
+        <p>💵 Efectivo al recibir</p>
+        <p>🏦 Transferencia bancaria</p>
+        <p class="sub">Si eliges transferencia, te enviamos los datos por WhatsApp.</p>
+      </div>
+      <div class="tarjeta-lateral">
+        <h3>¿Dudas?</h3>
+        <p class="sub">Escríbenos por WhatsApp y te ayudamos.</p>
+        <a class="enlace-wa" href="https://wa.me/593987558870" target="_blank" rel="noopener">💬 +593 98 755 8870</a>
+      </div>
+      <div class="ilustracion solo-navidad"><svg viewBox="0 0 140 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <circle cx="70" cy="150" r="42" fill="#fff" stroke="#9fb6cf" stroke-width="3"/>
+  <circle cx="70" cy="92" r="31" fill="#fff" stroke="#9fb6cf" stroke-width="3"/>
+  <circle cx="70" cy="48" r="23" fill="#fff" stroke="#9fb6cf" stroke-width="3"/>
+  <rect x="44" y="18" width="52" height="8" rx="3" fill="#2b2b2b"/><rect x="53" y="-2" width="34" height="22" rx="3" fill="#2b2b2b"/>
+  <rect x="53" y="12" width="34" height="5" fill="#D32F2F"/>
+  <circle cx="62" cy="44" r="3" fill="#2b2b2b"/><circle cx="78" cy="44" r="3" fill="#2b2b2b"/>
+  <polygon points="70,50 94,55 70,59" fill="#FB8C00"/>
+  <rect x="46" y="68" width="48" height="10" rx="5" fill="#D32F2F"/><rect x="82" y="74" width="12" height="26" rx="4" fill="#D32F2F"/>
+  <circle cx="70" cy="108" r="3.5" fill="#2b2b2b"/><circle cx="70" cy="124" r="3.5" fill="#2b2b2b"/><circle cx="70" cy="140" r="3.5" fill="#2b2b2b"/>
+  <line x1="36" y1="92" x2="6" y2="72" stroke="#7a4a24" stroke-width="4" stroke-linecap="round"/>
+  <line x1="104" y1="92" x2="134" y2="72" stroke="#7a4a24" stroke-width="4" stroke-linecap="round"/>
+</svg></div>
+    </aside>
+
+  </div>
 
   <div class="barra">
     <div>
@@ -145,6 +237,7 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="app.js"></script>
+<script src="lateral.js"></script>
 <script src="navidad.js"></script>
 </body>
 </html>

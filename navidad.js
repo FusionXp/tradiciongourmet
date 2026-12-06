@@ -1,4 +1,3 @@
-const CLAVE_TEMA = "temaNavidad";
 const reducirMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 let temaActivo = false;
@@ -12,27 +11,6 @@ function estaEnEpoca() {
   const mes = hoy.getMonth();
   const dia = hoy.getDate();
   return mes === 11 || (mes === 0 && dia <= 6);
-}
-
-function leerPreferencia() {
-  try {
-    const valor = localStorage.getItem(CLAVE_TEMA);
-    if (valor === "si") {
-      return true;
-    }
-    if (valor === "no") {
-      return false;
-    }
-  } catch (e) {
-  }
-  return null;
-}
-
-function guardarPreferencia(activo) {
-  try {
-    localStorage.setItem(CLAVE_TEMA, activo ? "si" : "no");
-  } catch (e) {
-  }
 }
 
 function textoCuentaRegresiva() {
@@ -119,9 +97,6 @@ function pararNieve() {
 
 function aplicarTema() {
   document.body.classList.toggle("navidad", temaActivo);
-  const boton = document.getElementById("btnTema");
-  boton.setAttribute("aria-pressed", temaActivo ? "true" : "false");
-  boton.classList.toggle("apagado", !temaActivo);
   document.querySelector('meta[name="theme-color"]').setAttribute("content", temaActivo ? "#16452A" : "#4E2A14");
 
   if (temaActivo) {
@@ -132,20 +107,8 @@ function aplicarTema() {
   }
 }
 
-function cambiarTema() {
-  temaActivo = !temaActivo;
-  guardarPreferencia(temaActivo);
-  aplicarTema();
-  if (typeof mostrarMensaje === "function") {
-    mostrarMensaje(temaActivo ? "Tema navideño activado 🎄" : "Tema navideño desactivado");
-  }
-}
-
-const preferencia = leerPreferencia();
-temaActivo = preferencia === null ? estaEnEpoca() : preferencia;
+temaActivo = estaEnEpoca();
 aplicarTema();
-
-document.getElementById("btnTema").addEventListener("click", cambiarTema);
 
 window.addEventListener("resize", function () {
   if (nieveCorriendo) {
