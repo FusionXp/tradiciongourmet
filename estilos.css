@@ -291,7 +291,7 @@ input[type="text"], input[type="tel"], input[type="date"], textarea {
   background: white;
   color: var(--cafe-oscuro);
 }
-.check, .opcion { display: flex; align-items: center; gap: 10px; font-size: 16px; color: var(--cafe-oscuro); min-height: 44px; }
+.check, .opcion { display: flex; align-items: center; gap: 10px; font-size: 16px; color: var(--cafe-oscuro); min-height: 40px; margin-top: 4px; }
 .check input, .opcion input { width: 20px; height: 20px; accent-color: var(--cafe); }
 .navidad .check input, .navidad .opcion input { accent-color: var(--verde); }
 
@@ -431,7 +431,13 @@ input[type="text"], input[type="tel"], input[type="date"], textarea {
 .ilustracion { text-align: center; padding: 6px 0; }
 .ilustracion svg { width: 62%; max-width: 170px; height: auto; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.18)); }
 
-.deco { display: none; }
+.fiesta { display: none; }
+.navidad .fiesta { display: flex; align-items: flex-end; justify-content: center; gap: 24px; margin: 26px 0 8px; }
+.fiesta svg { width: 100%; height: auto; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.18)); }
+.fiesta-arbol { width: 110px; }
+.fiesta-muneco { width: 95px; }
+.fiesta-texto { text-align: center; margin: 0 0 18px; font-family: "Mountains of Christmas", "Lora", Georgia, serif; font-size: 28px; color: var(--verde-oscuro); }
+.fiesta-texto span { font-family: "Nunito", sans-serif; font-size: 14px; color: var(--gris); }
 
 @media (min-width: 1180px) {
   .carrito-grid {
@@ -443,14 +449,8 @@ input[type="text"], input[type="tel"], input[type="date"], textarea {
     padding: 0 20px;
     align-items: start;
   }
-  .lateral { display: block; position: sticky; top: 112px; padding-top: 20px; }
+  .lateral { display: block; padding-top: 20px; }
   #pantallaCarrito .contenido { margin: 0; max-width: none; width: 100%; }
   .navidad .carrito-grid .lateral { margin-top: 52px; }
 }
 
-@media (min-width: 1500px) {
-  .navidad .deco { display: block; position: fixed; bottom: 96px; z-index: 5; pointer-events: none; width: 170px; }
-  .deco svg { width: 100%; height: auto; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.2)); }
-  .deco-izq { left: calc(50% - 540px - 210px); }
-  .deco-der { right: calc(50% - 540px - 200px); width: 150px; }
-}
