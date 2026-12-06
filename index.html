@@ -14,31 +14,48 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tradición Gourmet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
 
+<canvas id="nieve" aria-hidden="true"></canvas>
+
+<header class="cabecera">
+  <div class="marca">
+    <img src="img/icono-192.png" alt="">
+    <span>Tradición Gourmet</span>
+  </div>
+  <button id="btnTema" class="btn-tema" type="button" aria-pressed="false" aria-label="Activar o quitar el tema navideño">🎄</button>
+</header>
+
 <div id="intro" class="intro">
   <div class="intro-texto">
     <h1>Tradición Gourmet</h1>
-    <p>Cada rebanada, un pedacito de felicidad 🍰</p>
+    <p class="solo-normal">Cada rebanada, un pedacito de felicidad 🍰</p>
+    <p class="solo-navidad">Cada rebanada, un pedacito de Navidad 🎄</p>
   </div>
 </div>
 
 <main id="pantallaCatalogo">
-  <header class="hero">
-    <img src="img/cake_especial.jpg" alt="">
+  <section class="hero">
+    <img src="img/cake_especial.jpg" alt="Cake de banana con frutos secos">
+    <span class="adorno a1" aria-hidden="true"></span>
+    <span class="adorno a2" aria-hidden="true"></span>
+    <span class="adorno a3" aria-hidden="true"></span>
     <div class="hero-texto">
+      <span class="insignia solo-navidad">🎄 Edición navideña</span>
       <h1>Tradición Gourmet</h1>
       <p class="lema">Un legado delicioso</p>
-      <p class="antojo">¡No te quedes sin tu antojo semanal! 🍌</p>
+      <p class="antojo solo-normal">¡No te quedes sin tu antojo semanal! 🍌</p>
+      <p class="antojo solo-navidad">Endulza tu Navidad con un cake de banana 🍌</p>
+      <p id="cuentaRegresiva" class="cuenta solo-navidad"></p>
     </div>
-  </header>
+  </section>
 
   <section class="contenido">
-    <h2>Nuestros cakes de banana</h2>
+    <h2><span class="solo-navidad">❄ </span>Nuestros cakes de banana</h2>
     <p class="sub">Toca + para agregar a tu carrito</p>
     <div id="listaCakes" class="lista-cakes"></div>
   </section>
@@ -128,5 +145,6 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="app.js"></script>
+<script src="navidad.js"></script>
 </body>
 </html>

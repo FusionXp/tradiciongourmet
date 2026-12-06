@@ -1,3 +1,4 @@
+/* ====== Tradición Gourmet · estilos ====== */
 :root {
   --cafe: #8B4513;
   --cafe-oscuro: #4E2A14;
@@ -6,6 +7,9 @@
   --rojo: #D32F2F;
   --dorado: #FFCA28;
   --gris: #6D5D52;
+  --verde: #2E6B3A;
+  --verde-oscuro: #16452A;
+  --sombra: 0 6px 18px rgba(78, 42, 20, 0.16);
 }
 
 * { box-sizing: border-box; }
@@ -16,12 +20,46 @@ body {
   color: var(--cafe-oscuro);
   font-family: "Nunito", system-ui, sans-serif;
   font-size: 16px;
+  transition: background 0.4s;
 }
 
 h1, h2, .titulo-grande { font-family: "Lora", Georgia, serif; }
 
 .oculto { display: none !important; }
+.solo-navidad { display: none; }
+.navidad .solo-navidad { display: revert; }
+.navidad .solo-normal { display: none; }
+.navidad .insignia, .navidad .cuenta { display: inline-block; }
 
+/* ---------- Nieve ---------- */
+#nieve { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; }
+
+/* ---------- Cabecera ---------- */
+.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: 60px;
+  padding: 0 14px calc(0px + env(safe-area-inset-top));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 248, 238, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(139, 69, 19, 0.12);
+}
+.marca { display: flex; align-items: center; gap: 10px; font-family: "Lora", Georgia, serif; font-weight: 700; font-size: 19px; }
+.marca img { width: 38px; height: 38px; border-radius: 11px; box-shadow: 0 2px 6px rgba(78, 42, 20, 0.3); }
+.btn-tema {
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 2px solid var(--cafe); background: white; font-size: 22px; cursor: pointer;
+  transition: transform 0.15s, background 0.2s;
+}
+.btn-tema:active { transform: scale(0.92); }
+.btn-tema.apagado { filter: grayscale(1); opacity: 0.7; }
+
+/* ---------- Intro ---------- */
 .intro {
   position: fixed;
   inset: 0;
@@ -37,20 +75,23 @@ h1, h2, .titulo-grande { font-family: "Lora", Georgia, serif; }
 .intro h1 { font-size: 40px; margin: 0; }
 .intro p { color: var(--crema-oscuro); font-style: italic; font-size: 20px; padding: 0 24px; }
 .intro.salir { opacity: 0; pointer-events: none; }
+.navidad .intro { background: linear-gradient(rgba(10, 40, 22, 0.7), rgba(43, 10, 10, 0.7)), url("img/cake_completo.jpg") center / cover; }
+.navidad .intro h1 { font-family: "Mountains of Christmas", "Lora", Georgia, serif; font-size: 48px; }
 
+/* ---------- Hero ---------- */
 .hero {
   position: relative;
-  height: 220px;
+  height: 250px;
   margin: 16px;
-  border-radius: 24px;
+  border-radius: 28px;
   overflow: hidden;
-  box-shadow: 0 8px 20px rgba(78, 42, 20, 0.25);
+  box-shadow: 0 10px 26px rgba(78, 42, 20, 0.3);
 }
 .hero img { width: 100%; height: 100%; object-fit: cover; }
 .hero-texto {
   position: absolute;
   inset: 0;
-  background: rgba(43, 22, 8, 0.65);
+  background: linear-gradient(180deg, rgba(43, 22, 8, 0.45) 0%, rgba(43, 22, 8, 0.8) 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -59,29 +100,70 @@ h1, h2, .titulo-grande { font-family: "Lora", Georgia, serif; }
   color: white;
   padding: 16px;
 }
-.hero-texto h1 { margin: 0; font-size: 34px; }
+.hero-texto h1 { margin: 0; font-size: 34px; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); }
 .hero-texto .lema { margin: 4px 0; color: var(--crema-oscuro); font-style: italic; }
-.hero-texto .antojo { margin: 8px 0 0; color: var(--dorado); font-weight: 700; }
+.hero-texto .antojo { margin: 8px 0 0; color: var(--dorado); font-weight: 800; }
+.insignia {
+  background: var(--rojo); color: white; font-size: 13px; font-weight: 800; letter-spacing: 0.04em;
+  padding: 5px 14px; border-radius: 20px; margin-bottom: 8px; border: 2px solid rgba(255, 255, 255, 0.8);
+}
+.cuenta {
+  margin: 10px 0 0; font-weight: 800; font-size: 14px; color: var(--verde-oscuro);
+  background: rgba(255, 255, 255, 0.92); padding: 6px 14px; border-radius: 20px;
+}
+.navidad .hero-texto h1 { font-family: "Mountains of Christmas", "Lora", Georgia, serif; font-size: 40px; line-height: 1.05; }
+.navidad .hero-texto { padding-top: 34px; }
+.navidad .hero { height: 310px; box-shadow: 0 10px 26px rgba(22, 69, 42, 0.4); outline: 3px solid var(--dorado); outline-offset: -3px; }
+.navidad .hero-texto { background: linear-gradient(180deg, rgba(10, 40, 22, 0.35) 0%, rgba(30, 10, 10, 0.82) 100%); }
 
+.adorno { display: none; position: absolute; top: -4px; width: 30px; height: 68px; background-size: contain; background-repeat: no-repeat; transform-origin: 50% 0; z-index: 2; }
+.navidad .adorno { display: block; animation: columpio 3.6s ease-in-out infinite; }
+.a1 { left: 5%; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 90'%3E%3Cline x1='20' y1='0' x2='20' y2='30' stroke='%23e9dcc8' stroke-width='2'/%3E%3Crect x='15' y='28' width='10' height='8' rx='2' fill='%23E0A800'/%3E%3Ccircle cx='20' cy='58' r='21' fill='%23C62828'/%3E%3Cpath d='M8 50 q4 -13 17 -13' stroke='white' stroke-opacity='.55' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M0 0' /%3E%3C/svg%3E"); }
+.a2 { left: 50%; margin-left: -15px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 90'%3E%3Cline x1='20' y1='0' x2='20' y2='30' stroke='%23e9dcc8' stroke-width='2'/%3E%3Crect x='15' y='28' width='10' height='8' rx='2' fill='%23C62828'/%3E%3Ccircle cx='20' cy='58' r='21' fill='%23E0A800'/%3E%3Cpath d='M8 50 q4 -13 17 -13' stroke='white' stroke-opacity='.55' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M0 0' /%3E%3C/svg%3E"); height: 54px; animation-delay: -1.2s; }
+.a3 { right: 5%; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 90'%3E%3Cline x1='20' y1='0' x2='20' y2='30' stroke='%23e9dcc8' stroke-width='2'/%3E%3Crect x='15' y='28' width='10' height='8' rx='2' fill='%23E0A800'/%3E%3Ccircle cx='20' cy='58' r='21' fill='%232E7D32'/%3E%3Cpath d='M8 50 q4 -13 17 -13' stroke='white' stroke-opacity='.55' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M0 0' /%3E%3C/svg%3E"); animation-delay: -2.4s; }
+@keyframes columpio { 0%, 100% { transform: rotate(7deg); } 50% { transform: rotate(-7deg); } }
+
+/* ---------- Guirnalda de luces ---------- */
+.navidad .cabecera::before,
+.navidad .cabecera::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 100%;
+  height: 40px;
+  pointer-events: none;
+  background-repeat: repeat-x;
+}
+.navidad .cabecera::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'%3E%3Cpath d='M0 4 Q20 24 40 4 Q60 24 80 4' fill='none' stroke='%233b2a1a' stroke-width='1.6'/%3E%3Crect x='18' y='11' width='4' height='5' fill='%233b2a1a'/%3E%3Cellipse cx='20' cy='22' rx='9' ry='11' fill='%23ff3b3b' opacity='.25'/%3E%3Cellipse cx='20' cy='21' rx='4.5' ry='6.5' fill='%23ff3b3b'/%3E%3Crect x='58' y='11' width='4' height='5' fill='%233b2a1a'/%3E%3Cellipse cx='60' cy='22' rx='9' ry='11' fill='%233ddc84' opacity='.25'/%3E%3Cellipse cx='60' cy='21' rx='4.5' ry='6.5' fill='%233ddc84'/%3E%3C/svg%3E"); animation: titilar 1.6s ease-in-out infinite; }
+.navidad .cabecera::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'%3E%3Crect x='38' y='4' width='4' height='5' fill='%233b2a1a'/%3E%3Cellipse cx='40' cy='15' rx='9' ry='11' fill='%23ffd54a' opacity='.25'/%3E%3Cellipse cx='40' cy='14' rx='4.5' ry='6.5' fill='%23ffd54a'/%3E%3Crect x='-2' y='4' width='4' height='5' fill='%233b2a1a'/%3E%3Cellipse cx='0' cy='15' rx='9' ry='11' fill='%234aa8ff' opacity='.25'/%3E%3Cellipse cx='0' cy='14' rx='4.5' ry='6.5' fill='%234aa8ff'/%3E%3Crect x='78' y='4' width='4' height='5' fill='%233b2a1a'/%3E%3Cellipse cx='80' cy='15' rx='9' ry='11' fill='%234aa8ff' opacity='.25'/%3E%3Cellipse cx='80' cy='14' rx='4.5' ry='6.5' fill='%234aa8ff'/%3E%3C/svg%3E"); animation: titilar 1.6s ease-in-out infinite -0.8s; }
+@keyframes titilar { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.navidad .cabecera { background: rgba(255, 252, 247, 0.94); border-bottom: 3px solid var(--rojo); }
+.navidad .marca { color: var(--verde-oscuro); font-family: "Mountains of Christmas", "Lora", Georgia, serif; font-size: 24px; }
+
+/* ---------- Contenido ---------- */
 .contenido { max-width: 720px; margin: 0 auto; padding: 8px 16px 130px; }
-.contenido h2 { font-size: 24px; margin: 8px 0 0; }
-.contenido h3 { margin: 26px 0 8px; font-size: 19px; }
+.contenido h2 { font-size: 26px; margin: 12px 0 0; }
+.contenido h3 { margin: 28px 0 8px; font-size: 19px; padding-left: 12px; border-left: 5px solid var(--cafe); }
+.navidad .contenido h3 { border-left-color: var(--rojo); }
+.navidad .contenido h2 { font-family: "Mountains of Christmas", "Lora", Georgia, serif; font-size: 32px; color: var(--verde-oscuro); }
 .sub { color: var(--gris); font-size: 14px; margin: 4px 0 14px; }
 
-.lista-cakes { display: grid; gap: 30px; }
+.navidad body, body.navidad { background: linear-gradient(180deg, #F2F8FB 0%, #FFF8EE 38%, #FFF8EE 100%); }
+
+.lista-cakes { display: grid; gap: 28px; }
 
 .tarjeta {
   background: white;
-  border-radius: 20px;
+  border-radius: 24px;
   overflow: hidden;
-  box-shadow: 0 6px 16px rgba(78, 42, 20, 0.15);
+  box-shadow: var(--sombra);
   border: 3px solid transparent;
-  transition: transform 0.12s, border-color 0.2s;
+  transition: transform 0.12s, border-color 0.2s, box-shadow 0.2s;
 }
-.tarjeta.elegida { border-color: var(--rojo); }
+.tarjeta.elegida { border-color: var(--rojo); box-shadow: 0 8px 22px rgba(211, 47, 47, 0.25); }
 .tarjeta.rebote { transform: scale(1.03); }
-.foto { position: relative; height: 200px; }
-.foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.foto { position: relative; height: 210px; overflow: hidden; }
+.foto img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s; }
+.tarjeta:hover .foto img { transform: scale(1.05); }
 .precio {
   position: absolute;
   right: 12px;
@@ -93,18 +175,29 @@ h1, h2, .titulo-grande { font-family: "Lora", Georgia, serif; }
   border: 3px solid white;
   color: white;
   font-size: 24px;
-  font-weight: 700;
+  font-weight: 800;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
+.navidad .foto::after {
+  content: "";
+  position: absolute;
+  top: 6px; left: 6px;
+  width: 58px; height: 58px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 46 C10 20 26 6 46 10 C40 18 44 30 56 40 Z' fill='%23D32F2F'/%3E%3Crect x='4' y='40' width='56' height='14' rx='7' fill='white'/%3E%3Ccircle cx='48' cy='12' r='7' fill='white'/%3E%3C/svg%3E") center / contain no-repeat;
+  transform: rotate(-14deg);
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+}
+.navidad .tarjeta.elegida { border-color: var(--verde); box-shadow: 0 8px 22px rgba(46, 107, 58, 0.3); }
 .tarjeta-texto { padding: 16px; }
 .tarjeta-texto h4 { font-family: "Lora", serif; font-size: 22px; margin: 0; }
 .tarjeta-texto p { color: var(--gris); margin: 4px 0 12px; }
 
 .contador { display: flex; align-items: center; gap: 6px; }
-.contador .numero { width: 44px; text-align: center; font-size: 22px; font-weight: 700; }
-.contador .subtotal { margin-left: auto; color: var(--rojo); font-weight: 700; }
+.contador .numero { width: 44px; text-align: center; font-size: 22px; font-weight: 800; }
+.contador .subtotal { margin-left: auto; color: var(--rojo); font-weight: 800; }
 
 .btn-redondo {
   width: 48px;
@@ -118,7 +211,10 @@ h1, h2, .titulo-grande { font-family: "Lora", Georgia, serif; }
 }
 .btn-redondo.lleno { background: var(--cafe); color: white; }
 .btn-redondo.chico { width: 40px; height: 40px; font-size: 20px; }
+.navidad .btn-redondo { border-color: var(--verde); color: var(--verde); }
+.navidad .btn-redondo.lleno { background: var(--verde); color: white; }
 
+/* ---------- Barra inferior ---------- */
 .barra {
   position: fixed;
   left: 0;
@@ -128,17 +224,21 @@ h1, h2, .titulo-grande { font-family: "Lora", Georgia, serif; }
   background: var(--cafe-oscuro);
   color: white;
   border-radius: 26px 26px 0 0;
+  border-top: 3px solid var(--dorado);
   padding: 16px 20px calc(16px + env(safe-area-inset-bottom));
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.25);
   transition: transform 0.12s;
 }
+.navidad .barra { background: linear-gradient(180deg, #1d5a35, var(--verde-oscuro)); border-top-color: var(--dorado); }
 .barra.rebote { transform: scale(1.02); }
 .barra-chico { color: var(--crema-oscuro); font-size: 14px; }
-.barra-total { font-size: 26px; font-weight: 700; }
+.barra-total { font-size: 26px; font-weight: 800; }
 
+/* ---------- Botones ---------- */
 button { font-family: inherit; }
 .btn-rojo, .btn-cafe, .btn-blanco, .btn-borde {
   min-height: 52px;
@@ -146,11 +246,14 @@ button { font-family: inherit; }
   border: 0;
   padding: 0 22px;
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 800;
   cursor: pointer;
+  transition: transform 0.1s, filter 0.2s;
 }
-.btn-rojo { background: var(--rojo); color: white; }
+.btn-rojo:active, .btn-cafe:active, .btn-blanco:active, .btn-borde:active { transform: scale(0.97); }
+.btn-rojo { background: linear-gradient(180deg, #E53935, var(--rojo)); color: white; box-shadow: 0 4px 10px rgba(211, 47, 47, 0.4); }
 .btn-cafe { background: var(--cafe); color: white; width: 100%; margin-top: 10px; border-radius: 14px; }
+.navidad .btn-cafe { background: var(--verde); }
 .btn-blanco { background: white; color: var(--cafe); width: 100%; }
 .btn-borde { background: white; color: var(--cafe); border: 2px solid var(--cafe); width: 100%; border-radius: 14px; margin-top: 6px; }
 .btn-rojo:disabled { opacity: 0.5; }
@@ -159,8 +262,11 @@ button { font-family: inherit; }
 .btn-texto.blanco { color: white; width: 100%; }
 button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--dorado); outline-offset: 2px; }
 
+/* ---------- Carrito y formulario ---------- */
 .titulo-grande { font-size: 30px; margin: 4px 0 10px; }
+.navidad .titulo-grande { font-family: "Mountains of Christmas", "Lora", Georgia, serif; font-size: 36px; color: var(--verde-oscuro); }
 .aviso { background: var(--crema-oscuro); border: 1px solid var(--cafe); border-radius: 14px; padding: 12px; font-size: 14px; }
+.navidad .aviso { background: #E8F3EA; border-color: var(--verde); }
 .vacio { text-align: center; color: var(--gris); padding: 30px; }
 
 .item {
@@ -168,17 +274,17 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
   align-items: center;
   gap: 10px;
   background: white;
-  border-radius: 16px;
+  border-radius: 18px;
   padding: 10px;
   margin-bottom: 12px;
-  box-shadow: 0 3px 8px rgba(78, 42, 20, 0.12);
+  box-shadow: 0 3px 10px rgba(78, 42, 20, 0.12);
 }
 .item img { width: 72px; height: 72px; border-radius: 12px; object-fit: cover; }
 .item-texto { flex: 1; min-width: 0; }
 .item-texto strong { display: block; }
 .item-texto span { color: var(--gris); font-size: 14px; }
 .item-texto b { display: block; color: var(--rojo); }
-.item .numero { width: 26px; text-align: center; font-weight: 700; }
+.item .numero { width: 26px; text-align: center; font-weight: 800; }
 
 label { display: block; font-size: 14px; color: var(--gris); margin-top: 10px; }
 input[type="text"], input[type="tel"], input[type="date"], textarea {
@@ -194,6 +300,7 @@ input[type="text"], input[type="tel"], input[type="date"], textarea {
 }
 .check, .opcion { display: flex; align-items: center; gap: 10px; font-size: 16px; color: var(--cafe-oscuro); min-height: 44px; }
 .check input, .opcion input { width: 20px; height: 20px; accent-color: var(--cafe); }
+.navidad .check input, .navidad .opcion input { accent-color: var(--verde); }
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip {
@@ -207,7 +314,8 @@ input[type="text"], input[type="tel"], input[type="date"], textarea {
 .chip button { background: none; border: 0; min-height: 40px; padding: 0 12px; color: var(--cafe-oscuro); font-size: 15px; cursor: pointer; }
 .chip .borrar { color: var(--gris); padding: 0 10px; border-left: 1px solid #eadccb; }
 
-.mapa-pantalla { position: fixed; inset: 0; z-index: 30; background: var(--crema); }
+/* ---------- Mapa ---------- */
+.mapa-pantalla { position: fixed; inset: 0; z-index: 45; background: var(--crema); }
 #mapa { position: absolute; inset: 0; }
 .pin { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; transform: translate(-50%, -96%); z-index: 500; pointer-events: none; }
 .mapa-arriba {
@@ -256,14 +364,20 @@ input[type="text"], input[type="tel"], input[type="date"], textarea {
 .pie details p { margin: 6px 0; }
 .creditos { font-size: 12px; margin-top: 12px; }
 
+@media (max-width: 599px) { .a2 { display: none !important; } }
+
 @media (min-width: 900px) {
+  .navidad .hero { height: 300px; }
+  .a1 { left: 12%; }
+  .a3 { right: 12%; }
   .lista-cakes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .contenido { max-width: 1080px; }
   #pantallaCarrito .contenido { max-width: 720px; }
-  .hero { max-width: 1080px; margin: 16px auto; height: 260px; }
+  .hero { max-width: 1080px; margin: 16px auto; height: 280px; }
   .barra { max-width: 720px; margin: 0 auto; }
+  .cabecera { padding: 0 max(14px, calc(50% - 540px)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; }
+  * { transition: none !important; animation: none !important; }
 }
