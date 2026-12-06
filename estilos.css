@@ -431,6 +431,7 @@ input[type="text"], input[type="tel"], input[type="date"], textarea {
 .ilustracion { text-align: center; padding: 6px 0; }
 .ilustracion svg { width: 62%; max-width: 170px; height: auto; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.18)); }
 
+.deco { display: none !important; }
 .fiesta { display: none; }
 .navidad .fiesta { display: flex; align-items: flex-end; justify-content: center; gap: 24px; margin: 26px 0 8px; }
 .fiesta svg { width: 100%; height: auto; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.18)); }
