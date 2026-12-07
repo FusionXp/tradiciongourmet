@@ -5,10 +5,11 @@ const cakes = [
   { nombre: "Cupcakes de Banana", descripcion: "Con chispas de chocolate. ¡A solo $1 cada uno!", precio: 1, imagen: "img/cupcake_banana.jpg", nuevo: true },
   { nombre: "Cake Sencillo", descripcion: "Banana tradicional con chips de chocolate", precio: 5, imagen: "img/cake_sencillo.jpg" },
   { nombre: "Cake Completo", descripcion: "Banana con manjar y crema de avellanas. ¡Doble sabor!", precio: 7, imagen: "img/cake_completo.jpg" },
-  { nombre: "Cake Especial", descripcion: "Banana con frutos secos, arándanos, nueces y ciruelas pasas", precio: 8, imagen: "img/cake_especial.jpg" }
+  { nombre: "Cake Especial", descripcion: "Banana con frutos secos, arándanos, nueces y ciruelas pasas", precio: 8, imagen: "img/cake_especial.jpg" },
+  { nombre: "Relleno Navideño", descripcion: "Para tu cena de Navidad. Pídelo desde el 14 de diciembre.", precio: 12, imagen: "img/relleno_navideno.jpg", desde: "2026-12-14T00:00:00-05:00" }
 ];
 
-let cantidades = [0, 0, 0, 0];
+let cantidades = [0, 0, 0, 0, 0];
 let ubicacion = null;
 let mapa = null;
 let marcadorYo = null;
@@ -74,29 +75,102 @@ function totalPrecio() {
   return total;
 }
 
-function mostrarCatalogo() {
-  let html = "";
-  for (let i = 0; i < cakes.length; i++) {
-    html += `
-      <article class="tarjeta${cakes[i].nuevo ? " destacada" : ""}" id="tarjeta${i}">
-        <div class="foto">
-          ${cakes[i].nuevo ? '<span class="nuevo">¡Nuevo!</span>' : ""}
-          <img src="${cakes[i].imagen}" alt="${cakes[i].nombre}" width="400" height="260" loading="lazy">
-          <div class="precio">$${cakes[i].precio}</div>
-        </div>
-        <div class="tarjeta-texto">
-          <h4>${cakes[i].nombre}</h4>
-          <p>${cakes[i].descripcion}</p>
+function estaBloqueado(i) {
+  if (!cakes[i].desde) {
+    return false;
+  }
+  return Date.now() < new Date(cakes[i].desde).getTime();
+}
+
+function textoTiempo(i) {
+  let falta = new Date(cakes[i].desde).getTime() - Date.now();
+  if (falta < 0) {
+    falta = 0;
+  }
+  const seg = Math.floor(falta / 1000);
+  const dias = Math.floor(seg / 86400);
+  const horas = Math.floor((seg % 86400) / 3600);
+  const minutos = Math.floor((seg % 3600) / 60);
+  const segundos = seg % 60;
+  const dos = function (n) { return String(n).padStart(2, "0"); };
+  return `<span><b>${dias}</b>días</span><span><b>${dos(horas)}</b>horas</span><span><b>${dos(minutos)}</b>min</span><span><b>${dos(segundos)}</b>seg</span>`;
+}
+
+function tarjetaHtml(i) {
+  const c = cakes[i];
+  const bloqueado = estaBloqueado(i);
+  let clase = "tarjeta";
+  if (c.nuevo) {
+    clase += " destacada";
+  }
+  if (bloqueado) {
+    clase += " destacada proximamente";
+  }
+  let etiqueta = "";
+  if (c.nuevo) {
+    etiqueta = '<span class="nuevo">¡Nuevo!</span>';
+  }
+  if (bloqueado) {
+    etiqueta = '<span class="nuevo bloqueo">🔒 Próximamente</span>';
+  }
+  let cuerpo = `
           <div class="contador">
             <button class="btn-redondo" aria-label="Quitar uno" data-accion="restar" data-i="${i}">−</button>
             <span class="numero" id="numero${i}">0</span>
             <button class="btn-redondo lleno" aria-label="Agregar uno" data-accion="sumar" data-i="${i}">+</button>
             <span class="subtotal" id="subtotal${i}"></span>
-          </div>
+          </div>`;
+  if (bloqueado) {
+    cuerpo = `
+          <p class="disponible-desde">Disponible desde el 14 de diciembre</p>
+          <div class="cuenta-prox" data-i="${i}" role="timer">${textoTiempo(i)}</div>
+          <span class="numero oculto" id="numero${i}">0</span><span class="subtotal oculto" id="subtotal${i}"></span>`;
+  }
+  return `
+      <article class="${clase}" id="tarjeta${i}">
+        <div class="foto">
+          ${etiqueta}
+          <img src="${c.imagen}" alt="${c.nombre}" width="400" height="260" loading="lazy">
+          <div class="precio">$${c.precio}</div>
+        </div>
+        <div class="tarjeta-texto">
+          <h4>${c.nombre}</h4>
+          <p>${c.descripcion}</p>${cuerpo}
         </div>
       </article>`;
+}
+
+function mostrarCatalogo() {
+  let html = "";
+  let proximamente = "";
+  for (let i = 0; i < cakes.length; i++) {
+    if (estaBloqueado(i)) {
+      proximamente += tarjetaHtml(i);
+    } else {
+      html += tarjetaHtml(i);
+    }
   }
   document.getElementById("listaCakes").innerHTML = html;
+  document.getElementById("listaProximamente").innerHTML = proximamente;
+  document.getElementById("seccionProximamente").classList.toggle("oculto", proximamente === "");
+}
+
+function revisarTiempos() {
+  let cambio = false;
+  const cuentas = document.querySelectorAll(".cuenta-prox");
+  for (let k = 0; k < cuentas.length; k++) {
+    const i = Number(cuentas[k].getAttribute("data-i"));
+    if (estaBloqueado(i)) {
+      cuentas[k].innerHTML = textoTiempo(i);
+    } else {
+      cambio = true;
+    }
+  }
+  if (cambio) {
+    mostrarCatalogo();
+    actualizarTodo();
+    mostrarMensaje("🎄 ¡Ya puedes pedir el Relleno Navideño!");
+  }
 }
 
 function actualizarTodo() {
@@ -127,6 +201,9 @@ function actualizarTodo() {
 }
 
 function sumar(i) {
+  if (estaBloqueado(i)) {
+    return;
+  }
   if (cantidades[i] >= maximo) {
     mostrarMensaje("Máximo " + maximo + " por pedido 😊 Para más, escríbenos por WhatsApp");
     return;
@@ -485,6 +562,7 @@ function mostrarIntro() {
 
 mostrarIntro();
 mostrarCatalogo();
+setInterval(revisarTiempos, 1000);
 actualizarTodo();
 cargarDatosGuardados();
 mostrarUbicacionesGuardadas();
