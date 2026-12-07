@@ -79,7 +79,7 @@ function mostrarCatalogo() {
     html += `
       <article class="tarjeta" id="tarjeta${i}">
         <div class="foto">
-          <img src="${cakes[i].imagen}" alt="${cakes[i].nombre}">
+          <img src="${cakes[i].imagen}" alt="${cakes[i].nombre}" width="400" height="210" loading="lazy">
           <div class="precio">$${cakes[i].precio}</div>
         </div>
         <div class="tarjeta-texto">
@@ -300,7 +300,7 @@ function buscarMiUbicacion() {
   }
 
   const boton = document.getElementById("btnMiUbicacion");
-  boton.textContent = "⏳ Buscando tu ubicación...";
+  boton.textContent = "⏳ Buscando tu ubicación…";
   boton.disabled = true;
 
   navigator.geolocation.getCurrentPosition(
@@ -336,7 +336,7 @@ function confirmarPunto() {
   ubicacion = { lat: lat, lon: lon, link: "https://maps.google.com/?q=" + lat + "," + lon };
 
   const boton = document.getElementById("btnConfirmarPunto");
-  boton.textContent = "⏳ Buscando la dirección...";
+  boton.textContent = "⏳ Buscando la dirección…";
   boton.disabled = true;
 
   const url = "https://nominatim.openstreetmap.org/reverse?format=jsonv2&accept-language=es&lat=" + lat + "&lon=" + lon;

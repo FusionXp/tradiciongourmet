@@ -156,7 +156,7 @@ h1, h2, .titulo-grande { font-family: "Lora", Georgia, serif; }
 .tarjeta.rebote { transform: scale(1.03); }
 .foto { position: relative; height: 210px; overflow: hidden; }
 .foto img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s; }
-.tarjeta:hover .foto img { transform: scale(1.05); }
+.tarjeta:hover .foto img { transform: scale(1.03); }
 .precio {
   position: absolute;
   right: 12px;
@@ -455,3 +455,25 @@ input[type="text"], input[type="tel"], input[type="date"], textarea {
   .navidad .carrito-grid .lateral { margin-top: 52px; }
 }
 
+
+
+/* Pulido de interfaz (guías de interfaz web, taste y referencia de diseño cálido) */
+html { -webkit-tap-highlight-color: rgba(211, 47, 47, 0.15); }
+button, label, input, summary { touch-action: manipulation; }
+h1, h2, h3 { text-wrap: balance; }
+.precio, .barra-total, .lateral-total b, .lateral-lista b, .numero, .subtotal { font-variant-numeric: tabular-nums; }
+.tarjeta { border: 1px solid #ecdfce; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.tarjeta:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(78, 42, 20, 0.16); }
+.btn-rojo, .btn-cafe, .btn-blanco, .btn-borde, .btn-redondo { transition: transform 0.15s ease, filter 0.15s ease, background-color 0.15s ease; }
+.btn-rojo:hover, .btn-cafe:hover, .btn-blanco:hover, .btn-borde:hover, .btn-redondo:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.btn-texto { transition: color 0.15s ease; }
+.btn-texto:hover { color: var(--rojo); text-decoration: underline; }
+.enlace-wa { transition: transform 0.15s ease, filter 0.15s ease; }
+.enlace-wa:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.btn-rojo:active, .btn-cafe:active, .btn-blanco:active, .btn-borde:active, .btn-redondo:active, .enlace-wa:active { transform: scale(0.97); }
+.tarjeta-lateral, .panel { border: 1px solid #ecdfce; }
+.navidad .btn-rojo { background: var(--rojo); }
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta, .btn-rojo, .btn-cafe, .btn-blanco, .btn-borde, .btn-redondo, .enlace-wa, .foto img { transition: none; }
+  .tarjeta:hover, .btn-rojo:hover, .btn-cafe:hover, .btn-blanco:hover, .btn-borde:hover, .btn-redondo:hover, .enlace-wa:hover { transform: none; }
+}
