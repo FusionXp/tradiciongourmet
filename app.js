@@ -2,12 +2,13 @@ const numeroWhatsApp = "593987558870";
 const maximo = 20;
 
 const cakes = [
+  { nombre: "Cupcakes de Banana", descripcion: "Con chispas de chocolate. ¡A solo $1 cada uno!", precio: 1, imagen: "img/cupcake_banana.jpg", nuevo: true },
   { nombre: "Cake Sencillo", descripcion: "Banana tradicional con chips de chocolate", precio: 5, imagen: "img/cake_sencillo.jpg" },
   { nombre: "Cake Completo", descripcion: "Banana con manjar y crema de avellanas. ¡Doble sabor!", precio: 7, imagen: "img/cake_completo.jpg" },
   { nombre: "Cake Especial", descripcion: "Banana con frutos secos, arándanos, nueces y ciruelas pasas", precio: 8, imagen: "img/cake_especial.jpg" }
 ];
 
-let cantidades = [0, 0, 0];
+let cantidades = [0, 0, 0, 0];
 let ubicacion = null;
 let mapa = null;
 let marcadorYo = null;
@@ -77,9 +78,10 @@ function mostrarCatalogo() {
   let html = "";
   for (let i = 0; i < cakes.length; i++) {
     html += `
-      <article class="tarjeta" id="tarjeta${i}">
+      <article class="tarjeta${cakes[i].nuevo ? " destacada" : ""}" id="tarjeta${i}">
         <div class="foto">
-          <img src="${cakes[i].imagen}" alt="${cakes[i].nombre}" width="400" height="210" loading="lazy">
+          ${cakes[i].nuevo ? '<span class="nuevo">¡Nuevo!</span>' : ""}
+          <img src="${cakes[i].imagen}" alt="${cakes[i].nombre}" width="400" height="260" loading="lazy">
           <div class="precio">$${cakes[i].precio}</div>
         </div>
         <div class="tarjeta-texto">

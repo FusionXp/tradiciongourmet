@@ -12,7 +12,7 @@ function actualizarLateral() {
     }
   }
   if (html === "") {
-    html = '<li class="vacio-lateral">Aún no agregas cakes</li>';
+    html = '<li class="vacio-lateral">Aún no agregas productos</li>';
   }
   lista.innerHTML = html;
   total.textContent = "$" + totalPrecio();
