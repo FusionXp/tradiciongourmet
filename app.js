@@ -15,7 +15,7 @@ var cantidades = [0,0,0,0,0];
 var enCarrito = false;
 
 document.getElementById("logo").src = FOTOS.logo;
-document.getElementById("fotoHero").src = FOTOS.esp;
+document.getElementById("fotoHero").src = FOTOS.sen;
 document.getElementById("fotoNav").src = FOTOS.nav;
 
 function disponible(i){ return i !== 4 || new Date() >= fechaNavidad; }
@@ -423,7 +423,7 @@ function crearCopos(){
   copos = [];
   for (var i = 0; i < cantidad; i++){
     copos.push({ x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight,
-      radio: 1.5 + Math.random() * 3, velocidad: 0.4 + Math.random() * 1.1, vaiven: Math.random() * Math.PI * 2 });
+      radio: 1.5 + Math.random() * 3, velocidad: 0.15 + Math.random() * 0.4, vaiven: Math.random() * Math.PI * 2 });
   }
 }
 function ajustarLienzo(){
@@ -442,8 +442,8 @@ function dibujarNieve(){
   for (var i = 0; i < copos.length; i++){
     var c = copos[i];
     c.y = c.y + c.velocidad;
-    c.vaiven = c.vaiven + 0.02;
-    c.x = c.x + Math.sin(c.vaiven) * 0.5;
+    c.vaiven = c.vaiven + 0.012;
+    c.x = c.x + Math.sin(c.vaiven) * 0.3;
     if (c.y > window.innerHeight + 5){ c.y = -5; c.x = Math.random() * window.innerWidth; }
     pincel.beginPath();
     pincel.arc(c.x, c.y, c.radio, 0, Math.PI * 2);

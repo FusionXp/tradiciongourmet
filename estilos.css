@@ -242,8 +242,8 @@ button.enlace.blanco{color:#fff;justify-self:center}
 .tn .marco{box-shadow:0 0 0 6px var(--oro),0 0 0 12px var(--rojo),0 24px 50px rgba(42,23,8,.3)}
 .tn .hero h1 em{background:linear-gradient(transparent 62%,rgba(224,168,0,.75) 62% 92%,transparent 92%)}
 .tn .eyebrow{color:var(--rojo)}
-.insignias{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.insignia{display:inline-flex;align-items:center;min-height:32px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:800;letter-spacing:.03em}
+.insignias{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:28px}
+.insignia{display:inline-flex;align-items:center;min-height:36px;padding:0 18px;border-radius:999px;font-size:14px;font-weight:800;letter-spacing:.03em}
 .insignia.roja{background:var(--rojo);color:#fff}
 .insignia.verde{background:var(--verde);color:#fff}
 .guirnalda{display:none}
