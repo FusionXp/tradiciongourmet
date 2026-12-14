@@ -1,0 +1,18 @@
+TRADICION GOURMET - Web nueva (v9)
+
+CÓMO SUBIRLA A GITHUB
+1. Abre tu repositorio fusionxp/tradiciongourmet en github.com
+2. BORRA estos archivos viejos (ya no se usan):
+   - navidad.js
+   - lateral.js
+   - regalos.svg
+3. Toca "Add file" > "Upload files" y arrastra TODO lo de esta carpeta:
+   index.html, estilos.css, app.js, manifest.json y la carpeta img
+   (GitHub te pedirá reemplazar los que ya existen: acepta).
+4. Escribe un mensaje, por ejemplo "Diseño nuevo con carrito completo" y toca "Commit changes".
+5. Espera 1 o 2 minutos y recarga la página con Ctrl + F5.
+
+NOTAS
+- La decoración navideña se activa sola del 1 de diciembre al 6 de enero.
+- El Relleno Navideño se habilita solo el 14 de diciembre de 2026 a las 00:00.
+- El número de WhatsApp (593987558870) aparece en index.html y en app.js; si lo cambias, cámbialo en los dos.

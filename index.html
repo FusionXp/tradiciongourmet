@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://unpkg.com; connect-src https://nominatim.openstreetmap.org; manifest-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Tradición Gourmet · Pedidos</title>
@@ -14,55 +14,104 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tradición Gourmet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600;700&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-
 <canvas id="nieve" aria-hidden="true"></canvas>
 
-<header class="cabecera">
-  <div class="marca">
-    <img src="img/icono-192.png" alt="">
-    <span translate="no">Tradición Gourmet</span>
+<header class="cab">
+  <div class="wrap">
+    <a class="marca" href="#inicio"><img id="logo" alt="" width="38" height="38"><span>Tradición Gourmet</span></a>
+    <button class="btn-carrito" id="abrirCarrito" aria-label="Abrir mi pedido">Mi pedido <b id="contadorCab">0</b></button>
   </div>
 </header>
 
-<div id="intro" class="intro">
-  <div class="intro-texto">
-    <h1 translate="no">Tradición Gourmet</h1>
-    <p class="solo-normal">Cada rebanada, un pedacito de felicidad 🍰</p>
-    <p class="solo-navidad">Cada rebanada, un pedacito de Navidad 🎄</p>
-  </div>
-</div>
-
-<main id="pantallaCatalogo">
+<main id="inicio">
   <section class="hero">
-    <img src="img/cake_especial.jpg" alt="Cake de banana con frutos secos" width="1080" height="300" fetchpriority="high">
-    <span class="adorno a1" aria-hidden="true"></span>
-    <span class="adorno a2" aria-hidden="true"></span>
-    <span class="adorno a3" aria-hidden="true"></span>
-    <div class="hero-texto">
-      <span class="insignia solo-navidad">🎄 Edición navideña</span>
-      <h1 translate="no">Tradición Gourmet</h1>
-      <p class="lema">Un legado delicioso</p>
-      <p class="antojo solo-normal">¡No te quedes sin tu antojo semanal! 🍌</p>
-      <p class="antojo solo-navidad">Endulza tu Navidad con un cake de banana 🍌</p>
-      <p id="cuentaRegresiva" class="cuenta solo-navidad"></p>
+    <div class="wrap">
+      <div data-enter>
+        <span class="eyebrow solo-normal">Un legado delicioso</span>
+        <div class="insignias solo-navidad"><span class="insignia roja">🎄 Edición navideña</span><span class="insignia verde" id="diasNavidad"></span></div>
+        <h1 class="solo-normal">Cakes de banana <em>para pedir hoy</em></h1>
+        <h1 class="solo-navidad">Endulza tu Navidad con <em>un cake de banana</em></h1>
+        <p class="sub">Banana de verdad, chips de chocolate y rellenos que se notan. Eliges, confirmas por WhatsApp y lo recibes en casa.</p>
+        <div class="acciones">
+          <a class="btn amarillo" href="#productos">Elegir mi cake</a>
+          <a class="enlace" href="#como">Cómo pedir</a>
+        </div>
+        <ul class="datos">
+          <li><b>$1</b> cupcake</li>
+          <li><b>$5</b> cake desde</li>
+          <li>Entrega a domicilio</li>
+        </ul>
+      </div>
+      <div class="escena" aria-hidden="false">
+        <div class="plano-sol" id="sol"></div>
+        <div class="marco-caja" id="cajaMarco">
+          <div class="marco" id="marco"><img id="fotoHero" alt="Cake Especial de banana con frutos secos, arándanos y nueces" width="304" height="390"></div>
+          <span class="guirnalda" aria-hidden="true"></span>
+          <span class="adorno a1" aria-hidden="true"></span><span class="adorno a2" aria-hidden="true"></span><span class="adorno a3" aria-hidden="true"></span>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="contenido">
-    <h2><span class="solo-navidad">❄ </span>Nuestros productos de banana</h2>
-    <p class="sub">Toca + para agregar a tu carrito</p>
-    <div id="listaCakes" class="lista-cakes"></div>
-    <div id="seccionProximamente" class="oculto">
-      <h2 class="titulo-prox"><span class="solo-navidad">🎁 </span>Próximamente</h2>
-      <p class="sub">Muy pronto podrás pedirlo. ¡Te esperamos!</p>
-      <div id="listaProximamente" class="lista-cakes"></div>
+  <section class="seccion" id="productos">
+    <div class="wrap">
+      <div class="cab-seccion">
+        <h2>Nuestros productos de banana</h2>
+        <p>Toca + para agregar a tu pedido.</p>
+      </div>
+      <div class="rejilla" id="rejilla"></div>
     </div>
-    <div class="fiesta solo-navidad" aria-hidden="true">
+  </section>
+
+  <section class="seccion como" id="como">
+    <div class="wrap">
+      <div class="cab-seccion">
+        <h2>Pedir toma tres pasos</h2>
+        <p>Sin cuentas ni claves. Tu pedido se confirma por WhatsApp antes de prepararse.</p>
+        <div class="pagos"><span>💵 Efectivo al recibir</span><span>🏦 Transferencia bancaria</span></div>
+      </div>
+      <ol class="pasos">
+        <li><div><strong>Elige</strong><span>Tus productos de banana, las cantidades que quieras.</span></div></li>
+        <li><div><strong>Completa tus datos</strong><span>Tu nombre, tu celular y marca en el mapa dónde entregamos.</span></div></li>
+        <li><div><strong>Confirma por WhatsApp</strong><span>Revisamos tu pedido y lo preparamos para la fecha que elijas.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="navidad" id="navidad">
+    <div class="wrap">
+      <div class="foto-nav"><img id="fotoNav" alt="Relleno Navideño" width="660" height="525"></div>
+      <div>
+        <span class="eyebrow">Edición navideña</span>
+        <h2>Relleno Navideño</h2>
+        <p class="sub">Para tu cena de Navidad. Se puede pedir desde el 14 de diciembre.</p>
+        <div class="cuenta" id="cuenta" role="timer" aria-live="off">
+          <div><b id="cd">00</b><small>días</small></div>
+          <div><b id="ch">00</b><small>horas</small></div>
+          <div><b id="cm">00</b><small>min</small></div>
+          <div><b id="cs">00</b><small>seg</small></div>
+        </div>
+        <div class="nav-accion">
+          <span class="precio">$12</span>
+          <div class="contador" id="pasoNavidad">
+            <button type="button" data-menos="4" aria-label="Quitar uno">−</button>
+            <output id="cant4">0</output>
+            <button type="button" data-mas="4" aria-label="Agregar uno">+</button>
+          </div>
+        </div>
+        <p class="aviso-nav" id="avisoNav">Se habilita cuando termine la cuenta regresiva.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="fiesta solo-navidad" aria-label="Felices fiestas">
+    <div class="wrap">
       <div class="fiesta-arbol"><svg viewBox="0 0 160 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <defs>
     <linearGradient id="v11" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2E7D32"/><stop offset="0.55" stop-color="#43A047"/><stop offset="1" stop-color="#1B5E20"/></linearGradient>
@@ -100,7 +149,7 @@
   <path d="M123 206 q-7 -9 -1 -9 q5 0 1 9 q4 -9 9 -7 q4 3 -9 7z" fill="#FFCA28"/>
   <rect x="24" y="208" width="18" height="14" rx="2" fill="#1E88E5"/><rect x="31" y="208" width="4" height="14" fill="#fff"/>
 </svg></div>
-      <p class="fiesta-texto">¡Felices fiestas!<br><span>Con cariño, Tradición Gourmet</span></p>
+      <p class="fiesta-texto">¡Felices fiestas!<span>Con cariño, Tradición Gourmet</span></p>
       <div class="fiesta-muneco"><svg viewBox="0 0 140 215" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <defs>
     <radialGradient id="n1" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#ffffff"/><stop offset="0.7" stop-color="#eef4fb"/><stop offset="1" stop-color="#c9d8ea"/></radialGradient>
@@ -133,205 +182,142 @@
 </svg></div>
     </div>
   </section>
-
-  <footer class="pie">
-    <details>
-      <summary>Aviso de privacidad</summary>
-      <p><strong>Responsable:</strong> Tradición Gourmet. Contacto por WhatsApp: +593 98 755 8870.</p>
-      <p><strong>Qué datos usamos:</strong> tu nombre, celular, dirección, ubicación en el mapa (solo si la marcas) y los detalles de tu pedido.</p>
-      <p><strong>Para qué:</strong> únicamente para preparar, confirmar y entregar tu pedido. No vendemos ni compartimos tus datos con nadie más.</p>
-      <p><strong>Dónde se guardan:</strong> esta página no tiene servidor ni base de datos. Tus datos solo se envían al negocio por WhatsApp cuando tú confirmas el pedido. Si marcas "Guardar mis datos", se guardan solo en este dispositivo y puedes borrarlos cuando quieras.</p>
-      <p><strong>Tus derechos:</strong> puedes pedir que eliminemos tus datos o consultar cuáles tenemos escribiéndonos por WhatsApp, conforme a la Ley Orgánica de Protección de Datos Personales del Ecuador.</p>
-    </details>
-    <p class="creditos">© 2026 Tradición Gourmet · Mapa © colaboradores de OpenStreetMap · Desarrollado por Joel Serrano</p>
-  </footer>
-
-  <div class="barra">
-    <div>
-      <div id="resumenCantidad" class="barra-chico">Tu carrito está vacío</div>
-      <div id="resumenTotal" class="barra-total">$0</div>
-    </div>
-    <button id="btnVerCarrito" class="btn-rojo">Ver carrito 🛒</button>
-  </div>
 </main>
 
-<main id="pantallaCarrito" class="oculto">
-  <div class="carrito-grid">
-
-    <aside class="lateral izq">
-      <div class="tarjeta-lateral">
-        <h3>Así de fácil</h3>
-        <ol class="pasos">
-          <li><b>Elige</b> tus productos de banana</li>
-          <li><b>Completa</b> tus datos y marca dónde entregamos</li>
-          <li><b>Confirma</b> por WhatsApp y nosotros lo preparamos</li>
-        </ol>
-      </div>
-      <div class="ilustracion solo-navidad"><svg viewBox="0 0 160 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <defs>
-    <linearGradient id="v12" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2E7D32"/><stop offset="0.55" stop-color="#43A047"/><stop offset="1" stop-color="#1B5E20"/></linearGradient>
-    <linearGradient id="v22" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1B5E20"/><stop offset="0.5" stop-color="#2E7D32"/><stop offset="1" stop-color="#124d19"/></linearGradient>
-    <linearGradient id="t2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5d3716"/><stop offset="0.5" stop-color="#8d5a2b"/><stop offset="1" stop-color="#5d3716"/></linearGradient>
-    <radialGradient id="e2" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFF3B0"/><stop offset="1" stop-color="#FFF3B0" stop-opacity="0"/></radialGradient>
-  </defs>
-  <ellipse cx="80" cy="214" rx="58" ry="7" fill="#000" opacity="0.12"/>
-  <rect x="68" y="180" width="24" height="32" rx="3" fill="url(#t2)"/>
-  <path d="M80 70 L28 130 Q80 142 132 130 Z" fill="url(#v12)"/>
-  <path d="M80 100 L18 168 Q80 182 142 168 Z" fill="url(#v22)"/>
-  <path d="M80 126 L8 200 Q80 216 152 200 Z" fill="url(#v12)"/>
-  <path d="M80 40 L36 100 Q80 110 124 100 Z" fill="url(#v22)"/>
-  <path d="M42 96 Q60 104 80 102 Q104 104 118 96 L124 100 Q80 110 36 100 Z" fill="#fff" opacity="0.85"/>
-  <path d="M30 126 Q54 136 80 134 Q108 136 130 126 L132 130 Q80 142 28 130 Z" fill="#fff" opacity="0.85"/>
-  <path d="M16 164 Q48 176 80 174 Q112 176 144 164 L142 168 Q80 182 18 168 Z" fill="#fff" opacity="0.85"/>
-  <path d="M10 196 Q44 210 80 208 Q116 210 150 196 L152 200 Q80 216 8 200 Z" fill="#fff" opacity="0.85"/>
-  <path d="M44 112 Q80 78 118 106" fill="none" stroke="#FFD54F" stroke-width="2.2" stroke-dasharray="2 5" stroke-linecap="round"/>
-  <path d="M30 148 Q80 112 132 150" fill="none" stroke="#FFD54F" stroke-width="2.2" stroke-dasharray="2 5" stroke-linecap="round"/>
-  <path d="M20 184 Q80 146 144 186" fill="none" stroke="#FFD54F" stroke-width="2.2" stroke-dasharray="2 5" stroke-linecap="round"/>
-  <circle cx="56" cy="118" r="6" fill="#D32F2F"/><circle cx="54.5" cy="116.5" r="1.8" fill="#fff" opacity="0.7"/>
-  <circle cx="102" cy="124" r="6" fill="#42A5F5"/><circle cx="100.5" cy="122.5" r="1.8" fill="#fff" opacity="0.7"/>
-  <circle cx="80" cy="84" r="5" fill="#FFCA28"/><circle cx="78.8" cy="82.8" r="1.5" fill="#fff" opacity="0.7"/>
-  <circle cx="44" cy="156" r="6.5" fill="#FFCA28"/><circle cx="42.5" cy="154.5" r="1.8" fill="#fff" opacity="0.7"/>
-  <circle cx="84" cy="150" r="6.5" fill="#D32F2F"/><circle cx="82.5" cy="148.5" r="1.8" fill="#fff" opacity="0.7"/>
-  <circle cx="118" cy="158" r="6.5" fill="#AB47BC"/><circle cx="116.5" cy="156.5" r="1.8" fill="#fff" opacity="0.7"/>
-  <circle cx="34" cy="190" r="7" fill="#42A5F5"/><circle cx="32.3" cy="188.3" r="2" fill="#fff" opacity="0.7"/>
-  <circle cx="70" cy="188" r="7" fill="#FFCA28"/><circle cx="68.3" cy="186.3" r="2" fill="#fff" opacity="0.7"/>
-  <circle cx="108" cy="190" r="7" fill="#D32F2F"/><circle cx="106.3" cy="188.3" r="2" fill="#fff" opacity="0.7"/>
-  <circle cx="132" cy="196" r="6" fill="#FFCA28"/>
-  <circle cx="80" cy="30" r="22" fill="url(#e2)"/>
-  <polygon points="80,8 85,22 100,22 88,31 93,45 80,36 67,45 72,31 60,22 75,22" fill="#FFCA28" stroke="#F9A825" stroke-width="1.5" stroke-linejoin="round"/>
-  <polygon points="80,14 82.5,22 91,22 84,27 86.5,35 80,30 73.5,35 76,27 69,22 77.5,22" fill="#FFE082"/>
-  <rect x="112" y="206" width="22" height="16" rx="2" fill="#D32F2F"/><rect x="121" y="206" width="4" height="16" fill="#FFCA28"/><rect x="112" y="212" width="22" height="3.5" fill="#FFCA28"/>
-  <path d="M123 206 q-7 -9 -1 -9 q5 0 1 9 q4 -9 9 -7 q4 3 -9 7z" fill="#FFCA28"/>
-  <rect x="24" y="208" width="18" height="14" rx="2" fill="#1E88E5"/><rect x="31" y="208" width="4" height="14" fill="#fff"/>
-</svg></div>
-    </aside>
-
-  <section class="contenido">
-    <button id="btnVolver" class="btn-texto">← Seguir comprando</button>
-    <h2 class="titulo-grande">Tu carrito 🛒</h2>
-    <p class="aviso">ℹ️ Tu pedido se confirmará por WhatsApp antes de prepararse</p>
-
-    <div id="listaCarrito"></div>
-    <p id="carritoVacio" class="vacio oculto">Tu carrito está vacío 😢<br>Vuelve y agrega algún cake</p>
-
-    <div class="panel">
-    <h3>📋 Tus datos</h3>
-    <label for="nombre">Nombre</label>
-    <input id="nombre" type="text" autocomplete="name" placeholder="Ej: María Pérez…" name="nombre">
-    <label for="telefono">Celular</label>
-    <input id="telefono" type="tel" autocomplete="tel" placeholder="Ej: 0991234567…" name="telefono">
-    <label class="check"><input id="guardarDatos" type="checkbox" checked> 💾 Guardar mis datos para la próxima compra</label>
-    <button id="btnBorrarDatos" class="btn-texto chico oculto">✅ Cargamos tus datos guardados · Borrarlos</button>
-
-    </div>
-    <div class="panel">
-    <h3>📍 ¿Dónde entregamos?</h3>
-    <div id="zonaGuardadas" class="oculto">
-      <p class="sub">Tus ubicaciones guardadas (toca para usar):</p>
-      <div id="chipsUbicaciones" class="chips"></div>
-    </div>
-    <label for="direccion">Dirección de entrega</label>
-    <input id="direccion" type="text" autocomplete="street-address" placeholder="Ej: Av. Bolívar y 9 de Mayo…" name="direccion">
-    <button id="btnMapa" class="btn-cafe">🗺️ Marcar mi ubicación en el mapa</button>
-    <p id="textoUbicacion" class="sub">Así el negocio verá en Google Maps dónde entregar tu pedido</p>
-    <button id="btnGuardarUbicacion" class="btn-borde oculto">💾 Guardar esta ubicación</button>
-
-    </div>
-    <div class="panel">
-    <h3>📅 Fecha de entrega</h3>
-    <input id="fecha" type="date" aria-label="Fecha de entrega">
-
-    </div>
-    <div class="panel">
-    <h3>💳 ¿Cómo vas a pagar?</h3>
-    <label class="opcion"><input type="radio" name="pago" value="Efectivo"> 💵 Efectivo (pagas al recibir)</label>
-    <label class="opcion"><input type="radio" name="pago" value="Transferencia bancaria (envíame los datos, por favor)"> 🏦 Transferencia bancaria</label>
-    <p id="avisoTransferencia" class="aviso oculto" aria-live="polite">Te enviaremos los datos para transferir por WhatsApp al confirmar tu pedido 😊</p>
-
-    </div>
-    <div class="panel">
-    <h3>📝 ¿Algo más?</h3>
-    <label class="solo-lector" for="notas">Notas extra (opcional)</label>
-    <textarea id="notas" rows="2" placeholder="Ej: casa amarilla, segundo piso"></textarea>
-    </div>
-  </section>
-
-    <aside class="lateral der">
-      <div class="tarjeta-lateral">
-        <h3>Tu pedido</h3>
-        <ul id="lateralLista" class="lateral-lista"></ul>
-        <div class="lateral-total"><span>Total</span><b id="lateralTotal">$0</b></div>
-      </div>
-      <div class="tarjeta-lateral">
-        <h3>Formas de pago</h3>
-        <p>💵 Efectivo al recibir</p>
-        <p>🏦 Transferencia bancaria</p>
-        <p class="sub">Si eliges transferencia, te enviamos los datos por WhatsApp.</p>
-      </div>
-      <div class="tarjeta-lateral">
-        <h3>¿Dudas?</h3>
-        <p class="sub">Escríbenos por WhatsApp y te ayudamos.</p>
-        <a class="enlace-wa" href="https://wa.me/593987558870" target="_blank" rel="noopener">💬 +593 98 755 8870</a>
-      </div>
-      <div class="ilustracion solo-navidad"><svg viewBox="0 0 140 215" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <defs>
-    <radialGradient id="n2" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#ffffff"/><stop offset="0.7" stop-color="#eef4fb"/><stop offset="1" stop-color="#c9d8ea"/></radialGradient>
-  </defs>
-  <ellipse cx="70" cy="204" rx="56" ry="8" fill="#9fb6cf" opacity="0.35"/>
-  <line x1="30" y1="116" x2="6" y2="92" stroke="#6d4524" stroke-width="4" stroke-linecap="round"/>
-  <line x1="14" y1="100" x2="14" y2="88" stroke="#6d4524" stroke-width="3" stroke-linecap="round"/>
-  <line x1="18" y1="104" x2="6" y2="104" stroke="#6d4524" stroke-width="3" stroke-linecap="round"/>
-  <line x1="110" y1="116" x2="134" y2="92" stroke="#6d4524" stroke-width="4" stroke-linecap="round"/>
-  <line x1="126" y1="100" x2="126" y2="88" stroke="#6d4524" stroke-width="3" stroke-linecap="round"/>
-  <line x1="122" y1="104" x2="134" y2="104" stroke="#6d4524" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="70" cy="156" r="44" fill="url(#n2)" stroke="#a9bdd5" stroke-width="2"/>
-  <circle cx="70" cy="104" r="33" fill="url(#n2)" stroke="#a9bdd5" stroke-width="2"/>
-  <circle cx="70" cy="56" r="25" fill="url(#n2)" stroke="#a9bdd5" stroke-width="2"/>
-  <circle cx="70" cy="122" r="3.6" fill="#2b2b2b"/><circle cx="70" cy="140" r="3.6" fill="#2b2b2b"/><circle cx="70" cy="158" r="3.6" fill="#2b2b2b"/>
-  <path d="M40 90 Q70 106 100 90 L100 102 Q70 118 40 102 Z" fill="#D32F2F"/>
-  <path d="M40 94 Q70 110 100 94" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="7 7" opacity="0.8"/>
-  <path d="M86 104 L98 104 L102 136 Q93 140 84 136 Z" fill="#C62828"/>
-  <path d="M86 112 L99 112 M85 121 L100 121 M84 130 L101 130" stroke="#fff" stroke-width="2.5" opacity="0.8"/>
-  <circle cx="61" cy="52" r="3.4" fill="#2b2b2b"/><circle cx="79" cy="52" r="3.4" fill="#2b2b2b"/>
-  <circle cx="60" cy="51" r="1" fill="#fff"/><circle cx="78" cy="51" r="1" fill="#fff"/>
-  <circle cx="54" cy="62" r="4.5" fill="#ff8a80" opacity="0.5"/><circle cx="86" cy="62" r="4.5" fill="#ff8a80" opacity="0.5"/>
-  <polygon points="70,56 96,62 70,66" fill="#FB8C00"/><polygon points="70,56 96,62 70,59" fill="#FFB74D"/>
-  <circle cx="58" cy="69" r="1.6" fill="#2b2b2b"/><circle cx="64" cy="72" r="1.6" fill="#2b2b2b"/><circle cx="72" cy="72" r="1.6" fill="#2b2b2b"/><circle cx="80" cy="69" r="1.6" fill="#2b2b2b"/>
-  <ellipse cx="70" cy="34" rx="34" ry="7" fill="#262626"/>
-  <path d="M50 34 L52 8 Q70 2 88 8 L90 34 Z" fill="#333"/>
-  <rect x="50" y="22" width="40" height="8" fill="#D32F2F"/>
-  <circle cx="82" cy="26" r="3" fill="#2E7D32"/><circle cx="86" cy="24" r="2.5" fill="#D32F2F"/>
-  <circle cx="30" cy="190" r="2" fill="#fff"/><circle cx="112" cy="194" r="2" fill="#fff"/>
-</svg></div>
-    </aside>
-
-  </div>
-
-  <div class="barra">
+<footer class="pie">
+  <div class="wrap">
     <div>
-      <div class="barra-chico">Total a pagar</div>
-      <div id="totalCarrito" class="barra-total" aria-live="polite">$0</div>
+      <h3>Tradición Gourmet</h3>
+      <p>Un legado delicioso. Cakes y cupcakes de banana hechos para compartir.</p>
     </div>
-    <button id="btnPedir" class="btn-rojo">Pedir por WhatsApp</button>
+    <div>
+      <h3>¿Dudas?</h3>
+      <p>Escríbenos y te ayudamos con tu pedido.</p>
+      <a href="https://wa.me/593987558870" target="_blank" rel="noopener">💬 +593 98 755 8870</a>
+    </div>
+    <div>
+      <h3>Tus datos</h3>
+      <details>
+        <summary>Aviso de privacidad</summary>
+        <p>Usamos tu nombre, celular, dirección y ubicación (solo si la marcas) únicamente para preparar y entregar tu pedido. No vendemos ni compartimos tus datos. La página no tiene servidor ni base de datos: todo llega al negocio por WhatsApp cuando tú confirmas.</p>
+      </details>
+    </div>
+    <p class="final">© 2026 Tradición Gourmet · Desarrollado por Joel Serrano<br></p>
   </div>
-</main>
+</footer>
 
-<div id="pantallaMapa" class="mapa-pantalla oculto">
-  <div id="mapa"></div>
-  <img class="pin" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23D32F2F' stroke='white' stroke-width='0.8' d='M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E" alt="">
-  <div class="mapa-arriba">Mueve el mapa hasta que el pin 📍 quede sobre tu casa</div>
-  <div class="mapa-abajo">
-    <button id="btnMiUbicacion" class="btn-blanco">📍 Mi ubicación actual</button>
-    <button id="btnConfirmarPunto" class="btn-rojo">✅ Confirmar este punto</button>
-    <button id="btnCerrarMapa" class="btn-texto blanco">Cancelar</button>
+<div class="barra" id="barra">
+  <div class="caja">
+    <div><small id="barraTxt">Tu pedido</small><b id="barraTotal">$0</b></div>
+    <button class="btn amarillo" id="verPedido" type="button">Ver mi pedido</button>
   </div>
 </div>
 
-<div id="mensaje" class="mensaje oculto"></div>
+<section class="carro" id="pantallaCarrito" hidden>
+  <div class="wrap">
+    <button class="enlace volver" id="btnVolver" type="button">← Seguir comprando</button>
+    <h2 class="titulo-carro">Tu carrito 🛒</h2>
+    <p class="aviso">ℹ️ Tu pedido se confirmará por WhatsApp antes de prepararse</p>
+    <div class="carro-grid">
+      <div class="col-form">
+        <div id="listaCarrito" class="lista-carro"></div>
+        <p id="carritoVacio" class="vacio">Tu carrito está vacío 😢<br>Vuelve y agrega algún cake</p>
 
+        <div class="panel">
+          <h3>📋 Tus datos</h3>
+          <label for="nombre">Nombre</label>
+          <input id="nombre" type="text" autocomplete="name" placeholder="Ej: María Pérez…">
+          <label for="telefono">Celular</label>
+          <input id="telefono" type="tel" autocomplete="tel" placeholder="Ej: 0991234567…">
+          <label class="marca-check" for="guardarDatos"><input id="guardarDatos" type="checkbox" checked> 💾 Guardar mis datos para la próxima compra</label>
+          <button id="btnBorrarDatos" class="enlace chico" type="button" hidden>✅ Cargamos tus datos guardados · Borrarlos</button>
+        </div>
+
+        <div class="panel">
+          <h3>📍 ¿Dónde entregamos?</h3>
+          <div id="zonaGuardadas" hidden>
+            <p class="ayuda">Tus ubicaciones guardadas (toca para usar):</p>
+            <div id="chipsUbicaciones" class="chips"></div>
+          </div>
+          <label for="direccion">Dirección de entrega</label>
+          <input id="direccion" type="text" autocomplete="street-address" placeholder="Ej: Av. Bolívar y 9 de Mayo…">
+          <button id="btnMapa" class="btn verde-btn" type="button">🗺️ Marcar mi ubicación en el mapa</button>
+          <p id="textoUbicacion" class="ayuda">Así el negocio verá en Google Maps dónde entregar tu pedido</p>
+          <div id="zonaGuardarUbic" hidden>
+            <label for="nombreUbic">Nombre para esta ubicación</label>
+            <div class="fila-guardar"><input id="nombreUbic" type="text" placeholder="Ej: Casa, Trabajo" value="Casa"><button id="btnGuardarUbic" class="btn borde" type="button">💾 Guardar</button></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>📅 Fecha de entrega</h3>
+          <input id="fecha" type="date" aria-label="Fecha de entrega">
+        </div>
+
+        <div class="panel">
+          <h3>💳 ¿Cómo vas a pagar?</h3>
+          <label class="opcion" for="pagoEfectivo"><input id="pagoEfectivo" type="radio" name="pago" value="Efectivo"> 💵 Efectivo (pagas al recibir)</label>
+          <label class="opcion" for="pagoTransfer"><input id="pagoTransfer" type="radio" name="pago" value="Transferencia bancaria (envíame los datos, por favor)"> 🏦 Transferencia bancaria</label>
+          <p id="avisoTransferencia" class="aviso" hidden aria-live="polite">Te enviaremos los datos para transferir por WhatsApp al confirmar tu pedido 😊</p>
+        </div>
+
+        <div class="panel">
+          <h3>📝 ¿Algo más?</h3>
+          <label class="solo-lector" for="notas">Notas extra (opcional)</label>
+          <textarea id="notas" rows="2" placeholder="Ej: casa amarilla, segundo piso"></textarea>
+        </div>
+      </div>
+
+      <aside class="col-lateral">
+        <div class="tarjeta-lateral">
+          <h3>Tu pedido</h3>
+          <ul id="lateralLista" class="lateral-lista"></ul>
+          <div class="lateral-total"><span>Total</span><b id="lateralTotal">$0</b></div>
+        </div>
+        <div class="tarjeta-lateral">
+          <h3>Formas de pago</h3>
+          <p>💵 Efectivo al recibir</p>
+          <p>🏦 Transferencia bancaria</p>
+          <p class="ayuda">Si eliges transferencia, te enviamos los datos por WhatsApp.</p>
+        </div>
+        <div class="tarjeta-lateral">
+          <h3>¿Dudas?</h3>
+          <p class="ayuda">Escríbenos por WhatsApp y te ayudamos.</p>
+          <a class="enlace" href="https://wa.me/593987558870" target="_blank" rel="noopener">💬 +593 98 755 8870</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<div class="barra barra-carro" id="barraPedir">
+  <div class="caja">
+    <div><small>Total a pagar</small><b id="totalCarrito">$0</b></div>
+    <button class="btn amarillo" id="btnPedir" type="button">Pedir por WhatsApp</button>
+  </div>
+</div>
+
+<div class="mapa-pantalla" id="pantallaMapa" hidden>
+  <div id="mapa"></div>
+  <div class="mapa-arriba">Mueve el mapa hasta que el pin 📍 quede sobre tu casa</div>
+  <div class="mapa-pin" aria-hidden="true"><svg viewBox="0 0 24 24" width="48" height="48"><path fill="#D32F2F" stroke="#fff" stroke-width="0.8" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></div>
+  <div class="mapa-abajo">
+    <button id="btnMiUbicacion" class="btn blanco" type="button">📍 Mi ubicación actual</button>
+    <button id="btnConfirmarPunto" class="btn amarillo" type="button">✅ Confirmar este punto</button>
+    <button id="btnCerrarMapa" class="enlace blanco" type="button">Cancelar</button>
+  </div>
+</div>
+
+<div class="velo" id="velo" hidden></div>
+<div class="dialogo" id="confirmacion" role="dialog" aria-modal="true" aria-labelledby="tituloConfirmar" hidden>
+  <h3 id="tituloConfirmar">¿Confirmar tu pedido? 🍌</h3>
+  <pre id="resumenPedido"></pre>
+  <a class="btn amarillo" id="enlaceEnviar" href="https://wa.me/593987558870" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+  <button class="enlace" id="btnCancelarEnvio" type="button">Volver a revisar</button>
+</div>
+
+<div class="mensaje" id="mensaje" role="status" hidden></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="app.js"></script>
-<script src="lateral.js"></script>
-<script src="navidad.js"></script>
 </body>
 </html>

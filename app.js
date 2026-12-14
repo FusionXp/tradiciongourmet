@@ -1,608 +1,480 @@
-const numeroWhatsApp = "593987558870";
-const maximo = 20;
-
-const cakes = [
-  { nombre: "Cupcakes de Banana", descripcion: "Con chispas de chocolate. ¡A solo $1 cada uno!", precio: 1, imagen: "img/cupcake_banana.jpg", nuevo: true },
-  { nombre: "Cake Sencillo", descripcion: "Banana tradicional con chips de chocolate", precio: 5, imagen: "img/cake_sencillo.jpg" },
-  { nombre: "Cake Completo", descripcion: "Banana con manjar y crema de avellanas. ¡Doble sabor!", precio: 7, imagen: "img/cake_completo.jpg" },
-  { nombre: "Cake Especial", descripcion: "Banana con frutos secos, arándanos, nueces y ciruelas pasas", precio: 8, imagen: "img/cake_especial.jpg" },
-  { nombre: "Relleno Navideño", descripcion: "Para tu cena de Navidad. Pídelo desde el 14 de diciembre.", precio: 12, imagen: "img/relleno_navideno.jpg", desde: "2026-12-14T00:00:00-05:00" }
+var FOTOS = {
+  cup: "img/cupcake_banana.jpg", sen: "img/cake_sencillo.jpg", com: "img/cake_completo.jpg",
+  esp: "img/cake_especial.jpg", nav: "img/relleno_navideno.jpg", logo: "img/icono-192.png"
+};
+var productos = [
+  { nombre:"Cupcakes de Banana", desc:"Con chispas de chocolate. ¡A solo $1 cada uno!", precio:1, foto:"cup", nuevo:true },
+  { nombre:"Cake Sencillo", desc:"Banana tradicional con chips de chocolate", precio:5, foto:"sen" },
+  { nombre:"Cake Completo", desc:"Banana con manjar y crema de avellanas. ¡Doble sabor!", precio:7, foto:"com" },
+  { nombre:"Cake Especial", desc:"Banana con frutos secos, arándanos, nueces y ciruelas pasas", precio:8, foto:"esp" },
+  { nombre:"Relleno Navideño", desc:"Para tu cena de Navidad", precio:12, foto:"nav" }
 ];
+var fechaNavidad = new Date("2026-12-14T00:00:00-05:00");
+var MAXIMO = 20;
+var cantidades = [0,0,0,0,0];
+var enCarrito = false;
 
-let cantidades = [0, 0, 0, 0, 0];
-let ubicacion = null;
-let mapa = null;
-let marcadorYo = null;
+document.getElementById("logo").src = FOTOS.logo;
+document.getElementById("fotoHero").src = FOTOS.esp;
+document.getElementById("fotoNav").src = FOTOS.nav;
 
-function leer(clave, porDefecto) {
-  try {
-    const valor = localStorage.getItem(clave);
-    if (valor === null) {
-      return porDefecto;
-    }
-    return JSON.parse(valor);
-  } catch (e) {
-    return porDefecto;
+function disponible(i){ return i !== 4 || new Date() >= fechaNavidad; }
+
+function dibujarTarjetas(){
+  var html = "";
+  for (var i = 0; i < 4; i++){
+    var p = productos[i];
+    html += '<article class="tarjeta"><div class="foto"><img src="' + FOTOS[p.foto] + '" alt="' + p.nombre + '" loading="lazy">' +
+      (p.nuevo ? '<span class="nuevo">Nuevo</span>' : '') + '</div><div class="cuerpo">' +
+      '<div class="fila-titulo"><h3>' + p.nombre + '</h3><span class="precio">$' + p.precio + '</span></div>' +
+      '<p class="desc">' + p.desc + '</p>' +
+      '<div class="paso"><div class="contador">' +
+      '<button type="button" data-menos="' + i + '" aria-label="Quitar uno de ' + p.nombre + '">−</button>' +
+      '<output id="cant' + i + '">0</output>' +
+      '<button type="button" data-mas="' + i + '" aria-label="Agregar uno de ' + p.nombre + '">+</button>' +
+      '</div><span class="subtotal" id="sub' + i + '"></span></div></div></article>';
   }
+  document.getElementById("rejilla").innerHTML = html;
 }
 
-function guardar(clave, valor) {
-  try {
-    localStorage.setItem(clave, JSON.stringify(valor));
-  } catch (e) {
+function totalProductos(){ var n = 0; for (var i = 0; i < 5; i++) n += cantidades[i]; return n; }
+function totalDinero(){ var t = 0; for (var i = 0; i < 5; i++) t += cantidades[i] * productos[i].precio; return t; }
+
+function actualizar(){
+  for (var i = 0; i < 5; i++){
+    var c = document.getElementById("cant" + i);
+    if (c) c.textContent = cantidades[i];
+    var s = document.getElementById("sub" + i);
+    if (s) s.textContent = cantidades[i] > 0 ? "$" + cantidades[i] * productos[i].precio : "";
   }
+  var botones = document.querySelectorAll("[data-menos]");
+  for (var b = 0; b < botones.length; b++){
+    var i1 = Number(botones[b].getAttribute("data-menos"));
+    botones[b].disabled = cantidades[i1] === 0 || !disponible(i1);
+  }
+  var masBotones = document.querySelectorAll("[data-mas]");
+  for (var m = 0; m < masBotones.length; m++){
+    var i2 = Number(masBotones[m].getAttribute("data-mas"));
+    masBotones[m].disabled = cantidades[i2] >= MAXIMO || !disponible(i2);
+  }
+  var n = totalProductos(), t = totalDinero();
+  document.getElementById("contadorCab").textContent = n;
+  document.getElementById("barra").classList.toggle("visible", n > 0 && !enCarrito);
+  document.getElementById("barraTxt").textContent = n === 1 ? "1 producto" : n + " productos";
+  document.getElementById("barraTotal").textContent = "$" + t;
+  document.getElementById("totalCarrito").textContent = "$" + t;
+  document.getElementById("lateralTotal").textContent = "$" + t;
+  dibujarLista();
 }
 
-function escapar(texto) {
-  return String(texto)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
-
-function mostrarMensaje(texto) {
-  const caja = document.getElementById("mensaje");
-  caja.textContent = texto;
-  caja.classList.remove("oculto");
-  clearTimeout(caja.tiempo);
-  caja.tiempo = setTimeout(function () {
-    caja.classList.add("oculto");
-  }, 3000);
-}
-
-function rebote(elemento) {
-  elemento.classList.add("rebote");
-  setTimeout(function () {
-    elemento.classList.remove("rebote");
-  }, 150);
-}
-
-function totalCakes() {
-  let total = 0;
-  for (let i = 0; i < cantidades.length; i++) {
-    total = total + cantidades[i];
-  }
-  return total;
-}
-
-function totalPrecio() {
-  let total = 0;
-  for (let i = 0; i < cantidades.length; i++) {
-    total = total + cantidades[i] * cakes[i].precio;
-  }
-  return total;
-}
-
-function estaBloqueado(i) {
-  if (!cakes[i].desde) {
-    return false;
-  }
-  return Date.now() < new Date(cakes[i].desde).getTime();
-}
-
-function textoTiempo(i) {
-  let falta = new Date(cakes[i].desde).getTime() - Date.now();
-  if (falta < 0) {
-    falta = 0;
-  }
-  const seg = Math.floor(falta / 1000);
-  const dias = Math.floor(seg / 86400);
-  const horas = Math.floor((seg % 86400) / 3600);
-  const minutos = Math.floor((seg % 3600) / 60);
-  const segundos = seg % 60;
-  const dos = function (n) { return String(n).padStart(2, "0"); };
-  return `<span><b>${dias}</b>días</span><span><b>${dos(horas)}</b>horas</span><span><b>${dos(minutos)}</b>min</span><span><b>${dos(segundos)}</b>seg</span>`;
-}
-
-function tarjetaHtml(i) {
-  const c = cakes[i];
-  const bloqueado = estaBloqueado(i);
-  let clase = "tarjeta";
-  if (c.nuevo) {
-    clase += " destacada";
-  }
-  if (bloqueado) {
-    clase += " destacada proximamente";
-  }
-  let etiqueta = "";
-  if (c.nuevo) {
-    etiqueta = '<span class="nuevo">¡Nuevo!</span>';
-  }
-  if (bloqueado) {
-    etiqueta = '<span class="nuevo bloqueo">🔒 Próximamente</span>';
-  }
-  let cuerpo = `
-          <div class="contador">
-            <button class="btn-redondo" aria-label="Quitar uno" data-accion="restar" data-i="${i}">−</button>
-            <span class="numero" id="numero${i}">0</span>
-            <button class="btn-redondo lleno" aria-label="Agregar uno" data-accion="sumar" data-i="${i}">+</button>
-            <span class="subtotal" id="subtotal${i}"></span>
-          </div>`;
-  if (bloqueado) {
-    cuerpo = `
-          <p class="disponible-desde">Disponible desde el 14 de diciembre</p>
-          <div class="cuenta-prox" data-i="${i}" role="timer">${textoTiempo(i)}</div>
-          <span class="numero oculto" id="numero${i}">0</span><span class="subtotal oculto" id="subtotal${i}"></span>`;
-  }
-  return `
-      <article class="${clase}" id="tarjeta${i}">
-        <div class="foto">
-          ${etiqueta}
-          <img src="${c.imagen}" alt="${c.nombre}" width="400" height="260" loading="lazy">
-          <div class="precio">$${c.precio}</div>
-        </div>
-        <div class="tarjeta-texto">
-          <h4>${c.nombre}</h4>
-          <p>${c.descripcion}</p>${cuerpo}
-        </div>
-      </article>`;
-}
-
-function mostrarCatalogo() {
-  let html = "";
-  let proximamente = "";
-  for (let i = 0; i < cakes.length; i++) {
-    if (estaBloqueado(i)) {
-      proximamente += tarjetaHtml(i);
-    } else {
-      html += tarjetaHtml(i);
-    }
-  }
-  document.getElementById("listaCakes").innerHTML = html;
-  document.getElementById("listaProximamente").innerHTML = proximamente;
-  document.getElementById("seccionProximamente").classList.toggle("oculto", proximamente === "");
-}
-
-function revisarTiempos() {
-  let cambio = false;
-  const cuentas = document.querySelectorAll(".cuenta-prox");
-  for (let k = 0; k < cuentas.length; k++) {
-    const i = Number(cuentas[k].getAttribute("data-i"));
-    if (estaBloqueado(i)) {
-      cuentas[k].innerHTML = textoTiempo(i);
-    } else {
-      cambio = true;
-    }
-  }
-  if (cambio) {
-    mostrarCatalogo();
-    actualizarTodo();
-    mostrarMensaje("🎄 ¡Ya puedes pedir el Relleno Navideño!");
-  }
-}
-
-function actualizarTodo() {
-  for (let i = 0; i < cakes.length; i++) {
-    document.getElementById("numero" + i).textContent = cantidades[i];
-    const subtotal = cantidades[i] * cakes[i].precio;
-    document.getElementById("subtotal" + i).textContent = cantidades[i] > 0 ? "Subtotal: $" + subtotal : "";
-    document.getElementById("tarjeta" + i).classList.toggle("elegida", cantidades[i] > 0);
-  }
-
-  const cantidad = totalCakes();
-  let texto = "Tu carrito está vacío";
-  if (cantidad === 1) {
-    texto = "1 cake en tu carrito";
-  } else if (cantidad > 1) {
-    texto = cantidad + " cakes en tu carrito";
-  }
-  document.getElementById("resumenCantidad").textContent = texto;
-  document.getElementById("resumenTotal").textContent = "$" + totalPrecio();
-  document.getElementById("totalCarrito").textContent = "$" + totalPrecio();
-  if (typeof actualizarLateral === "function") {
-    actualizarLateral();
-  }
-
-  if (!document.getElementById("pantallaCarrito").classList.contains("oculto")) {
-    mostrarCarrito();
-  }
-}
-
-function sumar(i) {
-  if (estaBloqueado(i)) {
-    return;
-  }
-  if (cantidades[i] >= maximo) {
-    mostrarMensaje("Máximo " + maximo + " por pedido 😊 Para más, escríbenos por WhatsApp");
-    return;
-  }
-  cantidades[i]++;
-  actualizarTodo();
-  rebote(document.getElementById("tarjeta" + i));
-  rebote(document.querySelector("#pantallaCatalogo .barra"));
-}
-
-function restar(i) {
-  if (cantidades[i] > 0) {
-    cantidades[i]--;
-    actualizarTodo();
-  }
-}
-
-function irAlCarrito() {
-  if (totalCakes() === 0) {
-    mostrarMensaje("Agrega al menos un cake 🍌");
-    return;
-  }
-  document.getElementById("pantallaCatalogo").classList.add("oculto");
-  document.getElementById("pantallaCarrito").classList.remove("oculto");
-  window.scrollTo(0, 0);
-  mostrarCarrito();
-}
-
-function volverAlCatalogo() {
-  document.getElementById("pantallaCarrito").classList.add("oculto");
-  document.getElementById("pantallaCatalogo").classList.remove("oculto");
-  window.scrollTo(0, 0);
-}
-
-function mostrarCarrito() {
-  let html = "";
-  for (let i = 0; i < cakes.length; i++) {
-    if (cantidades[i] > 0) {
-      html += `
-        <div class="item">
-          <img src="${cakes[i].imagen}" alt="">
-          <div class="item-texto">
-            <strong>${cakes[i].nombre}</strong>
-            <span>${cantidades[i]} x $${cakes[i].precio}</span>
-            <b>$${cantidades[i] * cakes[i].precio}</b>
-          </div>
-          <button class="btn-redondo chico" aria-label="Quitar uno" data-accion="restar" data-i="${i}">−</button>
-          <span class="numero">${cantidades[i]}</span>
-          <button class="btn-redondo chico lleno" aria-label="Agregar uno" data-accion="sumar" data-i="${i}">+</button>
-        </div>`;
-    }
+function dibujarLista(){
+  var html = "", lateral = "", hay = false;
+  for (var i = 0; i < 5; i++){
+    if (cantidades[i] === 0) continue;
+    hay = true;
+    var p = productos[i];
+    html += '<div class="item-carro"><img src="' + FOTOS[p.foto] + '" alt="">' +
+      '<div><strong>' + p.nombre + '</strong><span>$' + p.precio + ' c/u</span></div>' +
+      '<div class="contador"><button type="button" data-menos="' + i + '" aria-label="Quitar uno de ' + p.nombre + '">−</button>' +
+      '<output>' + cantidades[i] + '</output>' +
+      '<button type="button" data-mas="' + i + '" aria-label="Agregar uno de ' + p.nombre + '"' + (cantidades[i] >= MAXIMO ? ' disabled' : '') + '>+</button></div></div>';
+    lateral += '<li><span>' + cantidades[i] + ' × ' + p.nombre + '</span><b>$' + cantidades[i] * p.precio + '</b></li>';
   }
   document.getElementById("listaCarrito").innerHTML = html;
-
-  const vacio = totalCakes() === 0;
-  document.getElementById("carritoVacio").classList.toggle("oculto", !vacio);
-  document.getElementById("btnPedir").disabled = vacio;
+  document.getElementById("lateralLista").innerHTML = lateral;
+  document.getElementById("carritoVacio").hidden = hay;
+  document.getElementById("btnPedir").disabled = !hay;
 }
 
-function cargarDatosGuardados() {
-  const datos = leer("datosCliente", null);
-  if (datos !== null) {
-    document.getElementById("nombre").value = datos.nombre;
-    document.getElementById("telefono").value = datos.telefono;
-    document.getElementById("btnBorrarDatos").classList.remove("oculto");
+
+document.addEventListener("click", function(e){
+  var mas = e.target.closest("[data-mas]");
+  var menos = e.target.closest("[data-menos]");
+  if (mas){
+    var i = Number(mas.getAttribute("data-mas"));
+    if (cantidades[i] < MAXIMO && disponible(i)) cantidades[i]++;
+    actualizar();
+  }
+  if (menos){
+    var j = Number(menos.getAttribute("data-menos"));
+    if (cantidades[j] > 0) cantidades[j]--;
+    actualizar();
+  }
+});
+
+var CLAVE_DATOS = "datosCliente", CLAVE_UBIC = "ubicaciones", CLAVE_PEDIDO = "ultimoPedido";
+var ubicacion = null;
+var ubicaciones = [];
+var cuentaMensaje = null;
+
+function leer(clave){
+  try { return JSON.parse(localStorage.getItem(clave)); } catch (e) { return null; }
+}
+function guardar(clave, valor){
+  try { localStorage.setItem(clave, JSON.stringify(valor)); } catch (e) {}
+}
+function borrar(clave){
+  try { localStorage.removeItem(clave); } catch (e) {}
+}
+function el(id){ return document.getElementById(id); }
+
+function mostrarMensaje(texto){
+  var m = el("mensaje");
+  m.textContent = texto;
+  m.hidden = false;
+  clearTimeout(cuentaMensaje);
+  cuentaMensaje = setTimeout(function(){ m.hidden = true; }, 3500);
+}
+
+function fechaHoy(){
+  var d = new Date();
+  return d.getFullYear() + "-" + dos(d.getMonth() + 1) + "-" + dos(d.getDate());
+}
+
+function abrirCarrito(){
+  enCarrito = true;
+  document.querySelector("main").hidden = true;
+  document.querySelector("footer").hidden = true;
+  el("pantallaCarrito").hidden = false;
+  el("barraPedir").classList.add("visible");
+  actualizar();
+  window.scrollTo(0, 0);
+}
+function cerrarCarrito(){
+  enCarrito = false;
+  document.querySelector("main").hidden = false;
+  document.querySelector("footer").hidden = false;
+  el("pantallaCarrito").hidden = true;
+  el("barraPedir").classList.remove("visible");
+  actualizar();
+  window.scrollTo(0, 0);
+}
+el("abrirCarrito").addEventListener("click", abrirCarrito);
+el("verPedido").addEventListener("click", abrirCarrito);
+el("btnVolver").addEventListener("click", cerrarCarrito);
+
+/* datos guardados */
+function cargarDatos(){
+  var d = leer(CLAVE_DATOS);
+  if (d && d.nombre){
+    el("nombre").value = d.nombre;
+    el("telefono").value = d.telefono || "";
+    el("btnBorrarDatos").hidden = false;
   }
 }
+el("btnBorrarDatos").addEventListener("click", function(){
+  borrar(CLAVE_DATOS);
+  el("nombre").value = "";
+  el("telefono").value = "";
+  el("btnBorrarDatos").hidden = true;
+  mostrarMensaje("Borramos tus datos guardados");
+});
 
-function borrarDatos() {
-  try {
-    localStorage.removeItem("datosCliente");
-  } catch (e) {
+/* ubicaciones guardadas */
+function dibujarChips(){
+  var html = "";
+  for (var i = 0; i < ubicaciones.length; i++){
+    html += '<button type="button" data-ubic="' + i + '">📍 ' + ubicaciones[i].nombre + '</button>';
   }
-  document.getElementById("nombre").value = "";
-  document.getElementById("telefono").value = "";
-  document.getElementById("btnBorrarDatos").classList.add("oculto");
-  mostrarMensaje("Datos borrados");
+  el("chipsUbicaciones").innerHTML = html;
+  el("zonaGuardadas").hidden = ubicaciones.length === 0;
 }
+el("chipsUbicaciones").addEventListener("click", function(e){
+  var b = e.target.closest("[data-ubic]");
+  if (!b) return;
+  var u = ubicaciones[Number(b.getAttribute("data-ubic"))];
+  el("direccion").value = u.direccion || "";
+  ubicacion = { lat: u.lat, lon: u.lon, link: "https://maps.google.com/?q=" + u.lat + "," + u.lon };
+  marcarUbicacion();
+});
+function marcarUbicacion(){
+  el("textoUbicacion").innerHTML = '✅ Ubicación marcada. <a href="' + ubicacion.link + '" target="_blank" rel="noopener">Verla en Google Maps</a>';
+  el("btnMapa").textContent = "🗺️ Cambiar ubicación en el mapa";
+  el("zonaGuardarUbic").hidden = false;
+}
+el("btnGuardarUbic").addEventListener("click", function(){
+  if (!ubicacion) return;
+  var nombre = el("nombreUbic").value.trim() || "Mi ubicación";
+  ubicaciones.push({ nombre: nombre, direccion: el("direccion").value.trim(), lat: ubicacion.lat, lon: ubicacion.lon });
+  guardar(CLAVE_UBIC, ubicaciones);
+  dibujarChips();
+  mostrarMensaje("Ubicación guardada: " + nombre);
+});
 
-function mostrarUbicacionesGuardadas() {
-  const lista = leer("ubicaciones", []);
-  const zona = document.getElementById("zonaGuardadas");
-
-  if (lista.length === 0) {
-    zona.classList.add("oculto");
+/* mapa */
+var mapa = null, marcadorYo = null;
+function abrirMapa(){
+  if (typeof L === "undefined"){
+    mostrarMensaje("No se pudo cargar el mapa. Escribe tu dirección 😊");
     return;
   }
-
-  zona.classList.remove("oculto");
-  let html = "";
-  for (let i = 0; i < lista.length; i++) {
-    html += `
-      <div class="chip">
-        <button data-accion="usar" data-i="${i}">🏠 ${escapar(lista[i].nombre)}</button>
-        <button class="borrar" aria-label="Borrar ${escapar(lista[i].nombre)}" data-accion="borrar" data-i="${i}">✕</button>
-      </div>`;
+  el("mensaje").hidden = true;
+  el("pantallaMapa").hidden = false;
+  if (mapa === null){
+    var centro = [-3.2581, -79.9554], zoom = 15;
+    if (ubicacion){ centro = [ubicacion.lat, ubicacion.lon]; zoom = 18; }
+    mapa = L.map("mapa", { zoomControl: false }).setView(centro, zoom);
+    L.control.zoom({ position: "bottomright" }).addTo(mapa);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "&copy; OpenStreetMap" }).addTo(mapa);
   }
-  document.getElementById("chipsUbicaciones").innerHTML = html;
+  setTimeout(function(){ mapa.invalidateSize(); }, 100);
 }
+function cerrarMapa(){ el("pantallaMapa").hidden = true; }
+el("btnMapa").addEventListener("click", abrirMapa);
+el("btnCerrarMapa").addEventListener("click", cerrarMapa);
 
-function usarUbicacion(i) {
-  const lista = leer("ubicaciones", []);
-  const elegida = lista[i];
-  ubicacion = { lat: elegida.lat, lon: elegida.lon, link: "https://maps.google.com/?q=" + elegida.lat + "," + elegida.lon };
-  document.getElementById("direccion").value = elegida.direccion;
-  actualizarTextoUbicacion();
-  document.getElementById("btnGuardarUbicacion").classList.add("oculto");
-  mostrarMensaje("Usando: " + elegida.nombre + " 📍");
-}
-
-function borrarUbicacion(i) {
-  const lista = leer("ubicaciones", []);
-  if (confirm("¿Borrar \"" + lista[i].nombre + "\"?")) {
-    lista.splice(i, 1);
-    guardar("ubicaciones", lista);
-    mostrarUbicacionesGuardadas();
-  }
-}
-
-function guardarUbicacionActual() {
-  let nombre = prompt("¿Cómo quieres llamar esta ubicación? (Ej: Casa, Trabajo)", "Casa");
-  if (nombre === null) {
-    return;
-  }
-  if (nombre.trim() === "") {
-    nombre = "Mi ubicación";
-  }
-  const lista = leer("ubicaciones", []);
-  lista.push({ nombre: nombre, direccion: document.getElementById("direccion").value, lat: ubicacion.lat, lon: ubicacion.lon });
-  guardar("ubicaciones", lista);
-  mostrarUbicacionesGuardadas();
-  document.getElementById("btnGuardarUbicacion").classList.add("oculto");
-  mostrarMensaje("Ubicación guardada 💾");
-}
-
-function actualizarTextoUbicacion() {
-  if (ubicacion !== null) {
-    document.getElementById("textoUbicacion").innerHTML = '✅ Ubicación marcada. <a href="' + escapar(ubicacion.link) + '" target="_blank" rel="noopener">Verla en Google Maps</a>';
-    document.getElementById("btnMapa").textContent = "🗺️ Cambiar ubicación en el mapa";
-  }
-}
-
-function abrirMapa() {
-  document.getElementById("pantallaMapa").classList.remove("oculto");
-
-  if (mapa === null) {
-    let centro = [-3.2581, -79.9554];
-    let zoom = 15;
-    if (ubicacion !== null) {
-      centro = [ubicacion.lat, ubicacion.lon];
-      zoom = 18;
-    }
-    mapa = L.map("mapa").setView(centro, zoom);
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19,
-      attribution: "&copy; OpenStreetMap"
-    }).addTo(mapa);
-  }
-
-  setTimeout(function () {
-    mapa.invalidateSize();
-  }, 100);
-}
-
-function cerrarMapa() {
-  document.getElementById("pantallaMapa").classList.add("oculto");
-}
-
-function buscarMiUbicacion() {
-  if (!navigator.geolocation) {
+el("btnMiUbicacion").addEventListener("click", function(){
+  var boton = el("btnMiUbicacion");
+  if (!navigator.geolocation){
     mostrarMensaje("No te encontramos 😊 Desliza el mapa hasta tu casa");
     return;
   }
-
-  const boton = document.getElementById("btnMiUbicacion");
   boton.textContent = "⏳ Buscando tu ubicación…";
   boton.disabled = true;
+  navigator.geolocation.getCurrentPosition(function(posicion){
+    var punto = [posicion.coords.latitude, posicion.coords.longitude];
+    if (marcadorYo === null){
+      var icono = L.divIcon({ className: "", html: '<div class="punto-yo"></div>', iconSize: [30, 30], iconAnchor: [15, 15] });
+      marcadorYo = L.marker(punto, { icon: icono }).addTo(mapa);
+    } else {
+      marcadorYo.setLatLng(punto);
+    }
+    mapa.setView(punto, 18);
+    boton.textContent = "📍 Mi ubicación actual";
+    boton.disabled = false;
+  }, function(error){
+    if (error.code === 1) mostrarMensaje("Activa el permiso de ubicación en tu navegador 😊");
+    else mostrarMensaje("No te encontramos 😊 Desliza el mapa hasta tu casa");
+    boton.textContent = "📍 Mi ubicación actual";
+    boton.disabled = false;
+  }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+});
 
-  navigator.geolocation.getCurrentPosition(
-    function (posicion) {
-      const punto = [posicion.coords.latitude, posicion.coords.longitude];
-      if (marcadorYo === null) {
-        const icono = L.divIcon({ className: "", html: '<div class="punto-yo"></div>', iconSize: [30, 30], iconAnchor: [15, 15] });
-        marcadorYo = L.marker(punto, { icon: icono }).addTo(mapa);
-      } else {
-        marcadorYo.setLatLng(punto);
-      }
-      mapa.setView(punto, 18);
-      boton.textContent = "📍 Mi ubicación actual";
-      boton.disabled = false;
-    },
-    function (error) {
-      if (error.code === 1) {
-        mostrarMensaje("Activa el permiso de ubicación en tu navegador 😊");
-      } else {
-        mostrarMensaje("No te encontramos 😊 Desliza el mapa hasta tu casa");
-      }
-      boton.textContent = "📍 Mi ubicación actual";
-      boton.disabled = false;
-    },
-    { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }
-  );
-}
-
-function confirmarPunto() {
-  const centro = mapa.getCenter();
-  const lat = centro.lat.toFixed(6);
-  const lon = centro.lng.toFixed(6);
+el("btnConfirmarPunto").addEventListener("click", function(){
+  var boton = el("btnConfirmarPunto");
+  var centro = mapa.getCenter();
+  var lat = centro.lat.toFixed(6);
+  var lon = centro.lng.toFixed(6);
   ubicacion = { lat: lat, lon: lon, link: "https://maps.google.com/?q=" + lat + "," + lon };
-
-  const boton = document.getElementById("btnConfirmarPunto");
   boton.textContent = "⏳ Buscando la dirección…";
   boton.disabled = true;
-
-  const url = "https://nominatim.openstreetmap.org/reverse?format=jsonv2&accept-language=es&lat=" + lat + "&lon=" + lon;
-
-  fetch(url)
-    .then(function (respuesta) {
-      return respuesta.json();
-    })
-    .then(function (datos) {
-      if (datos.address) {
-        const a = datos.address;
-        const partes = [a.road, a.house_number, a.neighbourhood || a.suburb, a.city || a.town || a.village];
-        const texto = partes.filter(function (p) { return p; }).join(", ");
-        if (texto !== "") {
-          document.getElementById("direccion").value = texto;
-        }
+  fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&accept-language=es&lat=" + lat + "&lon=" + lon)
+    .then(function(respuesta){ return respuesta.json(); })
+    .then(function(datos){
+      if (datos.address){
+        var a = datos.address;
+        var partes = [a.road, a.house_number, a.neighbourhood || a.suburb, a.city || a.town || a.village];
+        var texto = partes.filter(function(p){ return p; }).join(", ");
+        if (texto !== "") el("direccion").value = texto;
       }
     })
-    .catch(function () {
-    })
-    .finally(function () {
+    .catch(function(){})
+    .finally(function(){
       boton.textContent = "✅ Confirmar este punto";
       boton.disabled = false;
       cerrarMapa();
-      actualizarTextoUbicacion();
-      document.getElementById("btnGuardarUbicacion").classList.remove("oculto");
-      mostrarMensaje("Ubicación guardada ✅");
+      marcarUbicacion();
+      mostrarMensaje("Ubicación marcada ✅");
     });
-}
+});
 
-function fechaDeHoy() {
-  const hoy = new Date();
-  const mes = String(hoy.getMonth() + 1).padStart(2, "0");
-  const dia = String(hoy.getDate()).padStart(2, "0");
-  return hoy.getFullYear() + "-" + mes + "-" + dia;
-}
-
-function pedir() {
-  const nombre = document.getElementById("nombre").value.trim();
-  const telefono = document.getElementById("telefono").value.trim();
-  const direccion = document.getElementById("direccion").value.trim();
-  const fecha = document.getElementById("fecha").value;
-  const notas = document.getElementById("notas").value.trim();
-  const pagoElegido = document.querySelector('input[name="pago"]:checked');
-
-  if (totalCakes() === 0) {
-    mostrarMensaje("Agrega al menos un cake 🍌");
-    return;
-  }
-  if (nombre === "" || telefono === "") {
-    mostrarMensaje("Completa tu nombre y celular");
-    return;
-  }
-
-  let telefonoLimpio = telefono.replace(/[\s-]/g, "");
-  if (telefonoLimpio.startsWith("+593")) {
-    telefonoLimpio = "0" + telefonoLimpio.substring(4);
-  }
-  if (!/^09[0-9]{8}$/.test(telefonoLimpio)) {
-    mostrarMensaje("Escribe un celular válido de 10 dígitos, ej: 0991234567");
-    return;
-  }
-  if (direccion === "" && ubicacion === null) {
-    mostrarMensaje("Escribe tu dirección o marca tu ubicación 📍");
-    return;
-  }
-  if (fecha === "") {
-    mostrarMensaje("Elige la fecha de entrega");
-    return;
-  }
-  if (pagoElegido === null) {
-    mostrarMensaje("Elige cómo vas a pagar");
-    return;
-  }
-
-  const ahora = Date.now();
-  const espera = 60000 - (ahora - leer("ultimoPedido", 0));
-  if (espera > 0) {
-    mostrarMensaje("Espera " + Math.ceil(espera / 1000) + " segundos para enviar otro pedido ⏳");
-    return;
-  }
-
-  const partesFecha = fecha.split("-");
-  const fechaBonita = partesFecha[2] + "/" + partesFecha[1] + "/" + partesFecha[0];
-
-  let productos = "";
-  for (let i = 0; i < cakes.length; i++) {
-    if (cantidades[i] > 0) {
-      productos += "• " + cantidades[i] + " x " + cakes[i].nombre + " = $" + (cantidades[i] * cakes[i].precio) + "\n";
-    }
-  }
-
-  let textoUbicacion = "No enviada";
-  if (ubicacion !== null) {
-    textoUbicacion = ubicacion.link;
-  }
-
-  const texto = "*NUEVO PEDIDO - Tradición Gourmet* 🍌\n\n"
-    + productos + "\n"
-    + "*TOTAL: $" + totalPrecio() + "*\n\n"
-    + "👤 Nombre: " + nombre + "\n"
-    + "📞 Teléfono: " + telefono + "\n"
-    + "🏠 Dirección: " + direccion + "\n"
-    + "📍 Ubicación: " + textoUbicacion + "\n"
-    + "📅 Entrega: " + fechaBonita + "\n"
-    + "💳 Pago: " + pagoElegido.value + "\n"
-    + "📝 Notas: " + notas;
-
-  const resumen = "¿Confirmar tu pedido? 🍌\n\n" + productos + "\nTotal: $" + totalPrecio() + "\nEntrega: " + fechaBonita;
-
-  if (!confirm(resumen)) {
-    return;
-  }
-
-  guardar("ultimoPedido", ahora);
-  if (document.getElementById("guardarDatos").checked) {
-    guardar("datosCliente", { nombre: nombre, telefono: telefono });
-  }
-
-  window.location.href = "https://wa.me/" + numeroWhatsApp + "?text=" + encodeURIComponent(texto);
-}
-
-function mostrarIntro() {
-  const intro = document.getElementById("intro");
-  let yaVisto = false;
-  try {
-    yaVisto = sessionStorage.getItem("introVisto") === "si";
-    sessionStorage.setItem("introVisto", "si");
-  } catch (e) {
-  }
-
-  if (yaVisto) {
-    intro.remove();
-    return;
-  }
-
-  setTimeout(function () {
-    intro.classList.add("salir");
-    setTimeout(function () {
-      intro.remove();
-    }, 700);
-  }, 2200);
-}
-
-mostrarIntro();
-mostrarCatalogo();
-setInterval(revisarTiempos, 1000);
-actualizarTodo();
-cargarDatosGuardados();
-mostrarUbicacionesGuardadas();
-
-function clicEnBotones(evento) {
-  const boton = evento.target.closest("button[data-accion]");
-  if (boton === null) {
-    return;
-  }
-  const i = Number(boton.dataset.i);
-  const accion = boton.dataset.accion;
-  if (accion === "sumar") {
-    sumar(i);
-  } else if (accion === "restar") {
-    restar(i);
-  } else if (accion === "usar") {
-    usarUbicacion(i);
-  } else if (accion === "borrar") {
-    borrarUbicacion(i);
-  }
-}
-
-document.getElementById("listaCakes").addEventListener("click", clicEnBotones);
-document.getElementById("listaCarrito").addEventListener("click", clicEnBotones);
-document.getElementById("chipsUbicaciones").addEventListener("click", clicEnBotones);
-document.getElementById("fecha").min = fechaDeHoy();
-document.getElementById("btnVerCarrito").addEventListener("click", irAlCarrito);
-document.getElementById("btnVolver").addEventListener("click", volverAlCatalogo);
-document.getElementById("btnBorrarDatos").addEventListener("click", borrarDatos);
-document.getElementById("btnMapa").addEventListener("click", abrirMapa);
-document.getElementById("btnCerrarMapa").addEventListener("click", cerrarMapa);
-document.getElementById("btnMiUbicacion").addEventListener("click", buscarMiUbicacion);
-document.getElementById("btnConfirmarPunto").addEventListener("click", confirmarPunto);
-document.getElementById("btnGuardarUbicacion").addEventListener("click", guardarUbicacionActual);
-document.getElementById("btnPedir").addEventListener("click", pedir);
-
-const opcionesPago = document.querySelectorAll('input[name="pago"]');
-for (let i = 0; i < opcionesPago.length; i++) {
-  opcionesPago[i].addEventListener("change", function () {
-    const esTransferencia = opcionesPago[i].value.startsWith("Transferencia") && opcionesPago[i].checked;
-    document.getElementById("avisoTransferencia").classList.toggle("oculto", !esTransferencia);
+/* pago */
+var radiosPago = document.querySelectorAll("input[name=pago]");
+for (var r = 0; r < radiosPago.length; r++){
+  radiosPago[r].addEventListener("change", function(){
+    el("avisoTransferencia").hidden = el("pagoTransfer").checked === false;
   });
 }
+
+/* pedido */
+function normalizarTelefono(t){
+  t = t.replace(/[\s-]/g, "");
+  if (t.indexOf("+593") === 0) t = "0" + t.slice(4);
+  return t;
+}
+function armarMensaje(nombre, telefono, direccion, fecha, pago, notas){
+  var texto = "*NUEVO PEDIDO - Tradición Gourmet* 🍌\n\n";
+  for (var i = 0; i < 5; i++){
+    if (cantidades[i] > 0) texto += "• " + cantidades[i] + " x " + productos[i].nombre + " = $" + cantidades[i] * productos[i].precio + "\n";
+  }
+  texto += "\n*TOTAL: $" + totalDinero() + "*\n\n";
+  texto += "👤 Nombre: " + nombre + "\n📞 Teléfono: " + telefono + "\n🏠 Dirección: " + (direccion || "No indicada") + "\n";
+  var link = ubicacion ? ubicacion.link : "No enviada";
+  texto += "📍 Ubicación: " + link + "\n";
+  var p = fecha.split("-");
+  texto += "📅 Entrega: " + p[2] + "/" + p[1] + "/" + p[0] + "\n💳 Pago: " + pago + "\n📝 Notas: " + (notas || "Ninguna");
+  return texto;
+}
+el("btnPedir").addEventListener("click", function(){
+  var nombre = el("nombre").value.trim();
+  var telefono = normalizarTelefono(el("telefono").value);
+  var direccion = el("direccion").value.trim();
+  var fecha = el("fecha").value;
+  var radio = document.querySelector("input[name=pago]:checked");
+  var notas = el("notas").value.trim();
+
+  if (totalProductos() === 0) return mostrarMensaje("Agrega al menos un producto");
+  if (!nombre) return mostrarMensaje("Escribe tu nombre");
+  if (!/^09[0-9]{8}$/.test(telefono)) return mostrarMensaje("Escribe un celular válido, por ejemplo 0991234567");
+  if (!direccion && !ubicacion) return mostrarMensaje("Escribe tu dirección o marca tu ubicación en el mapa");
+  if (!fecha) return mostrarMensaje("Elige la fecha de entrega");
+  if (fecha < fechaHoy()) return mostrarMensaje("La fecha de entrega no puede ser anterior a hoy");
+  if (!radio) return mostrarMensaje("Elige cómo vas a pagar");
+
+  var ultimo = Number(leer(CLAVE_PEDIDO));
+  if (ultimo && Date.now() - ultimo < 60000) return mostrarMensaje("Espera un minuto antes de enviar otro pedido");
+
+  var texto = armarMensaje(nombre, telefono, direccion, fecha, radio.value, notas);
+  el("resumenPedido").textContent = texto.replace(/\*/g, "");
+  el("enlaceEnviar").href = "https://wa.me/593987558870?text=" + encodeURIComponent(texto);
+  el("velo").hidden = false;
+  el("confirmacion").hidden = false;
+});
+function cerrarConfirmacion(){
+  el("velo").hidden = true;
+  el("confirmacion").hidden = true;
+}
+el("btnCancelarEnvio").addEventListener("click", cerrarConfirmacion);
+el("velo").addEventListener("click", cerrarConfirmacion);
+el("enlaceEnviar").addEventListener("click", function(){
+  if (el("guardarDatos").checked){
+    guardar(CLAVE_DATOS, { nombre: el("nombre").value.trim(), telefono: normalizarTelefono(el("telefono").value) });
+  }
+  guardar(CLAVE_PEDIDO, Date.now());
+  cerrarConfirmacion();
+});
+document.addEventListener("keydown", function(e){
+  if (e.key !== "Escape") return;
+  cerrarConfirmacion();
+  el("pantallaMapa").hidden = true;
+});
+
+el("fecha").min = fechaHoy();
+ubicaciones = leer(CLAVE_UBIC) || [];
+cargarDatos();
+dibujarChips();
+
+
+function dos(n){ return String(n).padStart(2, "0"); }
+function cuentaRegresiva(){
+  var falta = fechaNavidad - new Date();
+  var aviso = document.getElementById("avisoNav");
+  if (falta <= 0){
+    document.getElementById("cuenta").style.display = "none";
+    aviso.textContent = "¡Ya puedes pedirlo!";
+    actualizar();
+    return false;
+  }
+  var seg = Math.floor(falta / 1000);
+  document.getElementById("cd").textContent = dos(Math.floor(seg / 86400));
+  document.getElementById("ch").textContent = dos(Math.floor((seg % 86400) / 3600));
+  document.getElementById("cm").textContent = dos(Math.floor((seg % 3600) / 60));
+  document.getElementById("cs").textContent = dos(seg % 60);
+  return true;
+}
+var reloj = setInterval(function(){ if (!cuentaRegresiva()) clearInterval(reloj); }, 1000);
+
+var sol = document.getElementById("sol"), marco = document.getElementById("cajaMarco");
+var quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var esperando = false;
+function mover(){
+  esperando = false;
+  var y = window.scrollY;
+  if (y > 900) return;
+  sol.style.transform = "translateY(" + (y * 0.14) + "px)";
+  marco.style.transform = "translateY(" + (y * -0.05) + "px)";
+}
+if (!quieto){
+  window.addEventListener("scroll", function(){
+    if (!esperando){ esperando = true; requestAnimationFrame(mover); }
+  }, { passive: true });
+}
+
+dibujarTarjetas();
+cuentaRegresiva();
+actualizar();
+/* ---- tema navideño ---- */
+var lienzo = document.getElementById("nieve");
+var pincel = lienzo.getContext("2d");
+var copos = [];
+var nieveCorriendo = false;
+var navidadActiva = false;
+
+function estaEnEpoca(){
+  var hoy = new Date();
+  var mes = hoy.getMonth();
+  var dia = hoy.getDate();
+  return mes === 11 || (mes === 0 && dia <= 6);
+}
+function textoDiasNavidad(){
+  var hoy = new Date();
+  var mes = hoy.getMonth();
+  var dia = hoy.getDate();
+  if (mes === 11 && dia < 24){
+    var dias = Math.round((new Date(hoy.getFullYear(), 11, 25) - new Date(hoy.getFullYear(), mes, dia)) / 86400000);
+    return "🎅 Faltan " + dias + " días para Navidad";
+  }
+  if (mes === 11 && dia === 24) return "🎅 ¡Mañana es Navidad!";
+  if (mes === 11 && dia === 25) return "🎄 ¡Feliz Navidad!";
+  return "✨ ¡Feliz Año Nuevo!";
+}
+function crearCopos(){
+  var cantidad = Math.min(70, Math.round(window.innerWidth / 14));
+  copos = [];
+  for (var i = 0; i < cantidad; i++){
+    copos.push({ x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight,
+      radio: 1.5 + Math.random() * 3, velocidad: 0.4 + Math.random() * 1.1, vaiven: Math.random() * Math.PI * 2 });
+  }
+}
+function ajustarLienzo(){
+  var escala = Math.min(window.devicePixelRatio || 1, 2);
+  lienzo.width = window.innerWidth * escala;
+  lienzo.height = window.innerHeight * escala;
+  pincel.setTransform(escala, 0, 0, escala, 0, 0);
+  crearCopos();
+}
+function dibujarNieve(){
+  if (!nieveCorriendo) return;
+  pincel.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  pincel.fillStyle = "rgba(255,255,255,0.95)";
+  pincel.strokeStyle = "rgba(110,140,180,0.45)";
+  pincel.lineWidth = 1;
+  for (var i = 0; i < copos.length; i++){
+    var c = copos[i];
+    c.y = c.y + c.velocidad;
+    c.vaiven = c.vaiven + 0.02;
+    c.x = c.x + Math.sin(c.vaiven) * 0.5;
+    if (c.y > window.innerHeight + 5){ c.y = -5; c.x = Math.random() * window.innerWidth; }
+    pincel.beginPath();
+    pincel.arc(c.x, c.y, c.radio, 0, Math.PI * 2);
+    pincel.fill();
+    pincel.stroke();
+  }
+  requestAnimationFrame(dibujarNieve);
+}
+function empezarNieve(){
+  if (nieveCorriendo || quieto || document.hidden) return;
+  nieveCorriendo = true;
+  ajustarLienzo();
+  dibujarNieve();
+}
+function pararNieve(){
+  nieveCorriendo = false;
+  pincel.clearRect(0, 0, lienzo.width, lienzo.height);
+}
+function aplicarTema(){
+  document.body.classList.toggle("tn", navidadActiva);
+  if (navidadActiva){
+    document.getElementById("diasNavidad").textContent = textoDiasNavidad();
+    empezarNieve();
+  } else {
+    pararNieve();
+  }
+}
+window.addEventListener("resize", function(){ if (nieveCorriendo) ajustarLienzo(); });
+document.addEventListener("visibilitychange", function(){
+  if (document.hidden) nieveCorriendo = false;
+  else if (navidadActiva) empezarNieve();
+});
+navidadActiva = estaEnEpoca();
+aplicarTema();
