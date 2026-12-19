@@ -1,0 +1,15 @@
+/* Concept: warm cream with a single banana-yellow plane; real photos in the center, no extra effects. */
+:root{
+  --bg:#FBF3E4; --surface:#FFFFFF; --ink:#2A1708; --muted:#6B5646; --line:#E6D5BB;
+  --brown:#6B3A18; --banana:#F2B632; --banana-ink:#2A1708; --red:#B3261E;
+  --green:#16452A; --green-ink:#F6EAD7; --footer-bg:#2A1708; --footer-ink:#F6EAD7;
+  --font-display:"Bricolage Grotesque",system-ui,sans-serif; --font-text:"Figtree",system-ui,sans-serif;
+  --radius:14px; --shadow:0 10px 30px rgba(42,23,8,.10);
+  --safe-t:env(safe-area-inset-top,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1A110A; --surface:#271A10; --ink:#F6EAD7; --muted:#BBA68F; --line:#3C2A1B;
+  --brown:#E3B57C; --footer-bg:#120B06; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#1A110A; --surface:#271A10; --ink:#F6EAD7; --muted:#BBA68F; --line:#3C2A1B;
+  --brown:#E3B57C; --footer-bg:#120B06; color-scheme:dark;}
